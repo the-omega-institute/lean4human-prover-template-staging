@@ -2,6 +2,10 @@
   "schema_version": 2,
   "status": "active",
   "files": [
+    {"path": ".github/problem-input.json", "owner": "verification", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/problem-input.cjs"}, {"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "data", "roots": []}},
+    {"path": ".github/problem-input.cjs", "owner": "verification", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/layer-lean4human-problem-input.yml"}, {"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/publication_boundary.rs", "operation": "verify.publication-source"}]}},
+    {"path": ".github/problem-input.test.cjs", "owner": "verification", "surface": "test", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/publication_boundary.rs", "operation": "verify.publication-source"}]}},
+    {"path": ".github/workflows/layer-lean4human-problem-input.yml", "owner": "verification", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/publication_boundary.rs", "operation": "verify.publication-source"}]}},
     {"path": ".chrono-harness/.gitignore", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
     {"path": ".chrono-harness/FILEMAP.json", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:tools/ci/harness_check.py"}, {"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "data", "roots": []}},
     {"path": ".chrono-harness/USAGE.md", "owner": "maintenance", "surface": "documentation", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
@@ -3225,6 +3229,10 @@
   ],
   "require_new_file_classification": true,
   "reserved_files": [
+    {"selector": {"path": "problem.json"}, "owner": "verification", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/layer-lean4human-problem-input.yml"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"selector": {"path": "lean/preparation/portal-publication/README.md"}, "owner": "verification", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/paper-proof.yml"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"selector": {"path": "lean/preparation/portal-publication/Target.lean"}, "owner": "verification", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/paper-proof.yml"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
+    {"selector": {"path": "lean/targets/proposition/Target.lean"}, "owner": "verification", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.github/workflows/paper-proof.yml"}, {"kind": "test-execution", "to": "test:tbook"}], "verification": {"role": "data", "roots": []}},
     {
       "cost": "unmeasured",
       "edges": [

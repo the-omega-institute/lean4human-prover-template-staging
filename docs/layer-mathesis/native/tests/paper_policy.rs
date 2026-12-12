@@ -15,6 +15,19 @@ fn expect(holds: bool) {
 
 #[cfg_attr(not(verus_keep_ghost), test)]
 #[cfg_attr(verus_keep_ghost, verus_verify)]
+fn topic_input_ownership() {
+    use layout::owns_topic_input as owns;
+    expect(owns(false, true, true, true, "problem.json"));
+    expect(!owns(true, true, true, true, "problem.json"));
+    expect(!owns(false, false, true, true, "problem.json"));
+    expect(!owns(false, true, false, true, "problem.json"));
+    expect(!owns(false, true, true, false, "problem.json"));
+    expect(!owns(false, true, true, true, "problem.json.bak"));
+    expect(!owns(false, true, true, true, "sub/problem.json"));
+}
+
+#[cfg_attr(not(verus_keep_ghost), test)]
+#[cfg_attr(verus_keep_ghost, verus_verify)]
 fn authoring_and_maintenance() {
     expect(policy::fresh_paper(false, false));
     expect(!policy::fresh_paper(false, true));
