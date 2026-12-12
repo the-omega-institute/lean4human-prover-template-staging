@@ -22,6 +22,12 @@ template and frozen publisher manifests. The namespaced `lean/engineering/`
 tool selection is also paper-owned; it does not replace upstream book machinery.
 See [the contribution guide](CONTRIBUTE.md).
 
+An unselected repository with an installed target registry and the
+`template.d/lean4human.toml` layer and manifest may also keep the portal's
+regular `problem.json` file at the root as a zone 4 input. The topic owns
+this file. The ordinary size and file restrictions apply. Its presence
+grants no source admission or proof credit.
+
 No other root entry is allowed. Git administrative data and ignored local
 build/dependency directories are working files, not a fifth committed zone.
 The root Chrono Harness setup and checks write ignored local tool links in

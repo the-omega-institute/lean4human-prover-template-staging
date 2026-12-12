@@ -5,4 +5,10 @@ version = "1.0.0"
 tag_prefix = "lean4human-"
 
 [managed]
-paths = [".github/workflows/layer-lean4human-contract.yml"]
+paths = [
+  ".github/workflows/layer-lean4human-contract.yml",
+  ".github/workflows/layer-lean4human-problem-input.yml",
+  ".github/problem-input.cjs",
+  ".github/problem-input.json",
+  ".github/problem-input.test.cjs",
+]
