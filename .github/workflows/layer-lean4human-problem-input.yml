@@ -12,8 +12,11 @@ jobs:
     name: Generate and register manuscript
     if: >-
       !github.event.repository.fork && !github.event.forced && !github.event.deleted &&
-      (github.repository_owner == 'lean4human' || github.repository_owner == 'lean4human-staging') &&
-      github.event.sender.id == 363727369 && github.actor == 'lean4human[bot]'
+      github.event.sender.type == 'Bot' && github.actor == github.event.sender.login &&
+      ((github.repository_owner == 'lean4human' &&
+        github.event.sender.id == 363727369 && github.actor == 'lean4human[bot]') ||
+       (github.repository_owner == 'lean4human-staging' &&
+        github.event.sender.id == 366727284 && github.actor == 'lean4human-staging[bot]'))
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
