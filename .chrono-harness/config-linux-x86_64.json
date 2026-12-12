@@ -154,7 +154,7 @@
         "id": "installed-ci",
         "location": ".chrono-harness/bin/chrono-ci",
         "presence": "present",
-        "sha256": "55e6794adffe09f72db1ce19c5665667f2306c5915bab8010b0498c90bde29b1"
+        "sha256": "eb58a86db4273f085b85764413290051e3b8e7f10688d4595dba3835eaba5c24"
       },
       {
         "id": "installed-judge-ci",
@@ -1526,7 +1526,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": "chrono-ci 0.1.21"
+      "expected_version": "chrono-ci 0.1.38"
     },
     {
       "id": "verus",
