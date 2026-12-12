@@ -14,7 +14,11 @@ permissions:
 
 jobs:
   authorize:
-    if: (github.event.workflow_run.event == 'pull_request' || github.event_name == 'workflow_dispatch') && github.ref_name == github.event.repository.default_branch && github.repository == 'the-omega-institute/lean4human-prover-template'
+    if: >-
+      (github.event.workflow_run.event == 'pull_request' || github.event_name == 'workflow_dispatch') &&
+      github.ref_name == github.event.repository.default_branch &&
+      github.repository_id == '1494331159' &&
+      github.repository == 'the-omega-institute/lean4human-prover-template-staging'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -26,7 +30,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: the-omega-institute/lean4human
-          ref: 2ce06947d982cad20ac1a11bb467fd568f73c17d
+          ref: dda9346303f7ddea53ee07299f2b4cc89b69d8c2
           sparse-checkout: .github/template-contract.cjs
           sparse-checkout-cone-mode: false
           persist-credentials: false

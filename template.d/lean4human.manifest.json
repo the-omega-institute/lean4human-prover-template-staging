@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "files": {
     ".github/workflows/layer-lean4human-contract.yml": {
-      "sha256": "5217c9946c5677134e6bb5717f2b393a11d46d4b46d3cea4b4a9881c445d9b49",
+      "sha256": "cdaa52ab3fb36361b1a9300ae372e8501b156ca9be9c3db2fb703ecb16f53093",
       "mode": "100644"
     }
   }
