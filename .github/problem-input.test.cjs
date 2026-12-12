@@ -9,6 +9,8 @@ const name = 'lean4human-staging/' + topic;
 const template = 'the-omega-institute/lean4human-prover-template';
 const production = { id:1479728351, full_name:template, is_template:true };
 const staging = { id:1494331159, full_name:template + '-staging', is_template:true };
+const productionApp = {id:363727369, login:'lean4human[bot]', type:'Bot'};
+const stagingApp = {id:366727284, login:'lean4human-staging[bot]', type:'Bot'};
 const root = '1'.repeat(40);
 const tree = '2'.repeat(40);
 const registry = 'lean/targets.json';
@@ -37,7 +39,8 @@ function fixture(owner = 'lean4human-staging', origin = staging) {
     manuscript: null
   };
   const repository = { id:125, full_name:name, default_branch:'main', fork:false, template_repository:{...origin} };
-  const ctx = { eventName:'push', repo, ref:'refs/heads/main', payload:{repository, ref:'refs/heads/main', forced:false, created:false, deleted:false, sender:{ id:363727369, login:'lean4human[bot]', type:'Bot' }} };
+  const app = owner === 'lean4human' ? productionApp : stagingApp;
+  const ctx = { eventName:'push', repo, ref:'refs/heads/main', payload:{repository, ref:'refs/heads/main', forced:false, created:false, deleted:false, sender:{...app}} };
   const files = new Map([[root, {...originals}]]);
   const commits = new Map([[root,{sha:root,parents:[],commit:{tree:{sha:tree}}}]]);
   const writes = [];
@@ -53,7 +56,7 @@ function fixture(owner = 'lean4human-staging', origin = staging) {
   }
   function push() {
     ctx.payload.before = head;
-    ctx.sha = ctx.payload.after = commit({'problem.json':JSON.stringify(problem)+'\n'},363727369,'lean4human[bot]','Publish Lean4Human problem.json');
+    ctx.sha = ctx.payload.after = commit({'problem.json':JSON.stringify(problem)+'\n'},app.id,app.login,'Publish Lean4Human problem.json');
   }
   const github = {
     rest:{
@@ -102,6 +105,24 @@ test('only the exact template for the destination environment may generate a man
       x.push();
       await assert.rejects(x.run(),/Wrong template repository/);
       assert.equal(x.writes.length,0);
+    }
+  }
+});
+
+test('push sender and signed input must both be the App assigned to this organization', async()=>{
+  for (const [owner, origin, app, other] of [
+    ['lean4human-staging', staging, stagingApp, productionApp],
+    ['lean4human', production, productionApp, stagingApp]
+  ]) {
+    for (const wrong of [other, {...app,id:other.id}, {...app,login:other.login}, {...app,type:'User'}]) {
+      for (const who of ['sender', 'author', 'both']) {
+        const x = fixture(owner,origin);
+        x.push();
+        if (who !== 'author') x.ctx.payload.sender = wrong;
+        if (who !== 'sender') x.commits.get(x.head()).author = wrong;
+        await assert.rejects(x.run(), /Not a portal push|Expected one signed portal file/);
+        assert.equal(x.writes.length,0);
+      }
     }
   }
 });

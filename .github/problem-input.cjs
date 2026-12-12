@@ -6,8 +6,8 @@ const { schema } = require('./problem-input.json');
 const TEMPLATE = 'the-omega-institute/lean4human-prover-template';
 // Both copies carry the same upstream identity in the target registry and harness answers.
 const ORIGINS = new Map([
-  ['lean4human', {id:1479728351, name:TEMPLATE}],
-  ['lean4human-staging', {id:1494331159, name:TEMPLATE + '-staging'}]
+  ['lean4human', {id:1479728351, name:TEMPLATE, actorId:363727369, login:'lean4human[bot]'}],
+  ['lean4human-staging', {id:1494331159, name:TEMPLATE + '-staging', actorId:366727284, login:'lean4human-staging[bot]'}]
 ]);
 const INPUT = 'problem.json';
 const REGISTRY = 'lean/targets.json';
@@ -117,8 +117,12 @@ function decode(blob) {
   return new TextDecoder('utf-8', {fatal:true, ignoreBOM:true}).decode(Buffer.from(blob.content, 'base64'));
 }
 
+function bot(actor, id, login) {
+  return actor?.type === 'Bot' && actor.id === id && actor.login === login;
+}
+
 function signed(commit, id, name) {
-  return commit.author?.type === 'Bot' && commit.author.id === id && commit.author.login === name &&
+  return bot(commit.author, id, name) &&
     commit.commit.verification?.verified === true && commit.parents.length === 1;
 }
 
@@ -128,12 +132,10 @@ async function generate(github, ctx) {
   const name = repo.owner + '/' + repo.repo;
   const event = ctx.payload;
   const {before, after} = event;
-  const portal = 'lean4human[bot]';
-  const portalId = 363727369;
   check(ctx.eventName === 'push' && event.ref === 'refs/heads/main' && ctx.ref === event.ref &&
     !event.forced && !event.created && !event.deleted && oid(after) && ctx.sha === after &&
     origin && !event.repository.fork &&
-    event.repository.full_name === name && event.sender.id === portalId && event.sender.login === portal,
+    event.repository.full_name === name && bot(event.sender, origin.actorId, origin.login),
     'Not a portal push');
   const {repos, git} = github.rest;
   const commit = async ref => {
@@ -151,7 +153,7 @@ async function generate(github, ctx) {
     !meta.fork && meta.template_repository?.id === origin.id &&
     meta.template_repository.full_name === origin.name && meta.template_repository.is_template === true,
     'Wrong template repository');
-  check(signed(inputCommit, portalId, portal) && inputCommit.parents[0].sha === before &&
+  check(signed(inputCommit, origin.actorId, origin.login) && inputCommit.parents[0].sha === before &&
     inputCommit.commit.message === 'Publish Lean4Human problem.json' &&
     inputCommit.files.length === 1 && inputCommit.files[0].filename === INPUT,
     'Expected one signed portal file');

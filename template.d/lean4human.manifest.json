@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "files": {
     ".github/problem-input.cjs": {
-      "sha256": "391846a0354912a5f222a42c9311b1f12675b53227d1e0f624f092606a8c8f65",
+      "sha256": "339f15451c3ef256a33ce1332c067b6dd4b5eeaff65d2865dd6d219c85c41bc6",
       "mode": "100644"
     },
     ".github/problem-input.json": {
@@ -12,7 +12,7 @@
       "mode": "100644"
     },
     ".github/problem-input.test.cjs": {
-      "sha256": "01cff60e3217fa54e48656da876c783e5f772d57c635904c61c92815619a2d81",
+      "sha256": "836e63eec80c92a1010607277521f5e70393c0b2ed6d0b742734f94ddeaa203b",
       "mode": "100644"
     },
     ".github/workflows/layer-lean4human-contract.yml": {
@@ -20,7 +20,7 @@
       "mode": "100644"
     },
     ".github/workflows/layer-lean4human-problem-input.yml": {
-      "sha256": "f4340afa892001fd6377cac8e5c5d97907fb2593f39e92aa8b43d132a54b5aaa",
+      "sha256": "c8fee784480f15c4eb2e136cb2c15eda41c3995aa0fa4197227f7c5d3d41085f",
       "mode": "100644"
     }
   }

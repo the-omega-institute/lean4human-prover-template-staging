@@ -62,13 +62,16 @@ jobs:
                 . == "lean/targets.json" or . == "README.md" or . == ".chrono-harness/FILEMAP.json" or
                 . == ".chrono-harness/template-answers.yml" or . == "lean/engineering/.chrono-harness/template-answers.yml" or
                 startswith("lean/preparation/") or test("^lean/targets/[^/]+/Target\\.lean$");
-              def portal_bot:
-                .id == 363727369 and .login == "lean4human[bot]" and .type == "Bot";
+              def portal_bot($owner):
+                .type == "Bot" and
+                (($owner == "lean4human" and .id == 363727369 and .login == "lean4human[bot]") or
+                 ($owner == "lean4human-staging" and .id == 366727284 and .login == "lean4human-staging[bot]"));
               def problem_input($current; $previous; $repo; $commit; $event; $workspace):
+                ($repo.full_name | split("/")[0]) as $owner |
                 ($repo.id | type == "number" and . > 0) and $repo.fork == false and $repo.default_branch == "main" and
                 ($repo.full_name | test("^lean4human(-staging)?/L4H-[0-9]{8}-[0-9]{6}-[0-9A-F]{4,16}-[A-Za-z0-9-]+$")) and
                 $event.created == false and $event.forced == false and $event.deleted == false and
-                ($event.sender | portal_bot) and ($commit.author | portal_bot) and
+                ($event.sender | portal_bot($owner)) and ($commit.author | portal_bot($owner)) and
                 $commit.commit.message == "Publish Lean4Human problem.json" and $commit.commit.verification.verified == true and
                 ([$event.before, $event.after] | all(.[]; type == "string" and test("^[0-9a-f]{40}$"))) and
                 $event.before != $event.after and [$commit.parents[].sha] == [$event.before] and
@@ -115,7 +118,7 @@ jobs:
                         (.target_digest | type == "string" and test("^[0-9a-f]{64}$")))
                     end)
                  end);
-              initial_publication($current[0]; $previous[0]; $repo[0]; $commit[0]; $event[0]; "f415a814c3444d318fe37245d6995e954c6a7799")') || exit 0
+              initial_publication($current[0]; $previous[0]; $repo[0]; $commit[0]; $event[0]; "84009d86218d9cbd7ae39fa138402d8f2b212e07")') || exit 0
           echo "preparation=$preparation" >> "$GITHUB_OUTPUT"
   admission:
     name: Fork proof admission
@@ -140,7 +143,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: the-omega-institute/mathesis
-          ref: f415a814c3444d318fe37245d6995e954c6a7799
+          ref: 84009d86218d9cbd7ae39fa138402d8f2b212e07
           path: checker
           persist-credentials: false
       - name: Read the fork proof result
@@ -205,7 +208,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: the-omega-institute/mathesis
-          ref: f415a814c3444d318fe37245d6995e954c6a7799
+          ref: 84009d86218d9cbd7ae39fa138402d8f2b212e07
           path: checker
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@1961bfc0c4a8bf07e0a0c98e1e2459c642ea70a0
@@ -233,7 +236,7 @@ jobs:
             fetch --no-tags --filter=blob:none origin "$HEAD_SHA"
           test "$(git -C contribution rev-parse FETCH_HEAD)" = "$HEAD_SHA"
           checker_revision=$(git -C checker rev-parse HEAD)
-          test "$checker_revision" = f415a814c3444d318fe37245d6995e954c6a7799
+          test "$checker_revision" = 84009d86218d9cbd7ae39fa138402d8f2b212e07
           upstream=()
           if [ "${FORK_PROOF_ADMITTED:-}" = true ]; then upstream+=("$FORK_UPSTREAM_BINDING"); fi
           checker/sdk/proof-harness/target/release/mathesis-proof-harness paper-plan \
@@ -408,7 +411,7 @@ jobs:
         if: steps.base.outputs.proof == 'true'
         with:
           repository: the-omega-institute/mathesis
-          ref: f415a814c3444d318fe37245d6995e954c6a7799
+          ref: 84009d86218d9cbd7ae39fa138402d8f2b212e07
           path: checker
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@1961bfc0c4a8bf07e0a0c98e1e2459c642ea70a0
@@ -424,7 +427,7 @@ jobs:
           set -euo pipefail
           cargo build --locked --release --manifest-path checker/sdk/proof-harness/Cargo.toml --package mathesis-proof-harness
           harness=checker/sdk/proof-harness/target/release/mathesis-proof-harness
-          "$harness" paper-fork-input contribution "$BASE_SHA" "$GITHUB_SHA" f415a814c3444d318fe37245d6995e954c6a7799 "$RUNNER_TEMP/input.json"
+          "$harness" paper-fork-input contribution "$BASE_SHA" "$GITHUB_SHA" 84009d86218d9cbd7ae39fa138402d8f2b212e07 "$RUNNER_TEMP/input.json"
           "$harness" paper-foundation contribution "$BASE_SHA" "$RUNNER_TEMP/proof-image" "$RUNNER_TEMP/input.json"
           marker=$(jq -er '
             if .upstream_mode == "disabled" and .upstream == null then "without trureturing"
