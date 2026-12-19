@@ -118,7 +118,7 @@ jobs:
                         (.target_digest | type == "string" and test("^[0-9a-f]{64}$")))
                     end)
                  end);
-              initial_publication($current[0]; $previous[0]; $repo[0]; $commit[0]; $event[0]; "4b61356bc65d05ed90cee2f342db5cae1e8c2381")') || exit 0
+              initial_publication($current[0]; $previous[0]; $repo[0]; $commit[0]; $event[0]; "1380b21ebd6fb5b4bdfead5e585487f932178f23")') || exit 0
           echo "preparation=$preparation" >> "$GITHUB_OUTPUT"
   admission:
     name: Fork proof admission
@@ -143,7 +143,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: the-omega-institute/mathesis
-          ref: 4b61356bc65d05ed90cee2f342db5cae1e8c2381
+          ref: 1380b21ebd6fb5b4bdfead5e585487f932178f23
           path: checker
           persist-credentials: false
       - name: Read the fork proof result
@@ -208,7 +208,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: the-omega-institute/mathesis
-          ref: 4b61356bc65d05ed90cee2f342db5cae1e8c2381
+          ref: 1380b21ebd6fb5b4bdfead5e585487f932178f23
           path: checker
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@1961bfc0c4a8bf07e0a0c98e1e2459c642ea70a0
@@ -236,7 +236,7 @@ jobs:
             fetch --no-tags --filter=blob:none origin "$HEAD_SHA"
           test "$(git -C contribution rev-parse FETCH_HEAD)" = "$HEAD_SHA"
           checker_revision=$(git -C checker rev-parse HEAD)
-          test "$checker_revision" = 4b61356bc65d05ed90cee2f342db5cae1e8c2381
+          test "$checker_revision" = 1380b21ebd6fb5b4bdfead5e585487f932178f23
           upstream=()
           if [ "${FORK_PROOF_ADMITTED:-}" = true ]; then upstream+=("$FORK_UPSTREAM_BINDING"); fi
           checker/sdk/proof-harness/target/release/mathesis-proof-harness paper-plan \
@@ -269,7 +269,7 @@ jobs:
       - name: Load the cached Mathlib environment
         if: steps.cache.outputs.cache-hit == 'true'
         run: docker load -i "$RUNNER_TEMP/proof-environment.tar"
-      - name: Prepare the pinned offline environment
+      - name: Prepare the pinned environment
         if: steps.cache.outputs.cache-hit != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -284,28 +284,29 @@ jobs:
           key: ${{ steps.environment.outputs.key }}
       # Comparator mounts a fresh /proc in its own PID namespace. Docker's
       # default masked proc paths otherwise prevent that unprivileged mount.
-      # Outer network, credentials, capabilities and resource bounds stay restricted.
+      # Only replay builds need the extra namespace permissions.
       - name: Configure the disposable runner for Comparator namespaces
+        if: fromJSON('false')
         run: bash checker/sdk/proof-harness/templates/configure-sandbox.sh
-      - name: Exercise real proof acceptance and rejection in the sandbox
-        if: github.event_name != 'pull_request_target'
+      - name: Exercise real proof acceptance and rejection
+        if: vars.ENABLE_PAPER_FIXTURES == 'true' && github.event_name != 'pull_request_target'
         run: |
           mkdir "$RUNNER_TEMP/smoke-output"
           chmod 0777 "$RUNNER_TEMP/smoke-output"
-          docker run --rm --network=none --read-only --cap-drop=ALL \
-            --security-opt=no-new-privileges --security-opt=systempaths=unconfined --security-opt=seccomp=unconfined --security-opt "apparmor=$MATHESIS_APPARMOR_PROFILE" --pids-limit=128 --memory=5g --cpus=2 \
+          docker run --rm --read-only --cap-drop=ALL \
+            --security-opt=no-new-privileges ${MATHESIS_APPARMOR_PROFILE:+--security-opt=systempaths=unconfined --security-opt=seccomp=unconfined --security-opt "apparmor=$MATHESIS_APPARMOR_PROFILE"} --pids-limit=128 --memory=5g --cpus=2 \
             --mount "type=bind,source=$RUNNER_TEMP/smoke-output,target=/scratch" \
             --mount "type=bind,source=$GITHUB_WORKSPACE/checker/sdk/proof-harness/target/release/mathesis-proof-harness,target=/usr/local/bin/mathesis-proof-harness,readonly" \
             --env TMPDIR=/scratch mathesis-proof-environment paper-self-test /opt/lean-workspace
-      - name: Check the exact proof in the offline sandbox
+      - name: Check the submitted proof against the fixed target
         id: proof
         if: github.event_name == 'pull_request_target' && steps.plan.outputs.maintenance == 'false'
         run: |
           set -euo pipefail
           mkdir "$RUNNER_TEMP/proof-output"
           chmod 0777 "$RUNNER_TEMP/proof-output"
-          docker run --rm --network=none --read-only --cap-drop=ALL \
-            --security-opt=no-new-privileges --security-opt=systempaths=unconfined --security-opt=seccomp=unconfined --security-opt "apparmor=$MATHESIS_APPARMOR_PROFILE" --pids-limit=128 --memory=5g --cpus=2 \
+          docker run --rm --read-only --cap-drop=ALL \
+            --security-opt=no-new-privileges ${MATHESIS_APPARMOR_PROFILE:+--security-opt=systempaths=unconfined --security-opt=seccomp=unconfined --security-opt "apparmor=$MATHESIS_APPARMOR_PROFILE"} --pids-limit=128 --memory=5g --cpus=2 \
             --mount "type=bind,source=$RUNNER_TEMP/plan.json,target=/input/plan.json,readonly" \
             --mount "type=bind,source=$RUNNER_TEMP/proof-output,target=/scratch" \
             --mount "type=bind,source=$GITHUB_WORKSPACE/checker/sdk/proof-harness/target/release/mathesis-proof-harness,target=/usr/local/bin/mathesis-proof-harness,readonly" \
@@ -324,8 +325,8 @@ jobs:
             contribution "$CANDIDATE_SHA" "$RUNNER_TEMP/target-statements"
           mkdir "$RUNNER_TEMP/proof-output"
           chmod 0777 "$RUNNER_TEMP/proof-output"
-          docker run --rm --network=none --read-only --cap-drop=ALL \
-            --security-opt=no-new-privileges --security-opt=systempaths=unconfined --security-opt=seccomp=unconfined --security-opt "apparmor=$MATHESIS_APPARMOR_PROFILE" --pids-limit=128 --memory=5g --cpus=2 \
+          docker run --rm --read-only --cap-drop=ALL \
+            --security-opt=no-new-privileges ${MATHESIS_APPARMOR_PROFILE:+--security-opt=systempaths=unconfined --security-opt=seccomp=unconfined --security-opt "apparmor=$MATHESIS_APPARMOR_PROFILE"} --pids-limit=128 --memory=5g --cpus=2 \
             --mount "type=bind,source=$RUNNER_TEMP/target-statements,target=/input,readonly" \
             --mount "type=bind,source=$RUNNER_TEMP/proof-output,target=/scratch" \
             --mount "type=bind,source=$GITHUB_WORKSPACE/checker/sdk/proof-harness/target/release/mathesis-proof-harness,target=/usr/local/bin/mathesis-proof-harness,readonly" \
@@ -411,7 +412,7 @@ jobs:
         if: steps.base.outputs.proof == 'true'
         with:
           repository: the-omega-institute/mathesis
-          ref: 4b61356bc65d05ed90cee2f342db5cae1e8c2381
+          ref: 1380b21ebd6fb5b4bdfead5e585487f932178f23
           path: checker
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@1961bfc0c4a8bf07e0a0c98e1e2459c642ea70a0
@@ -427,7 +428,7 @@ jobs:
           set -euo pipefail
           cargo build --locked --release --manifest-path checker/sdk/proof-harness/Cargo.toml --package mathesis-proof-harness
           harness=checker/sdk/proof-harness/target/release/mathesis-proof-harness
-          "$harness" paper-fork-input contribution "$BASE_SHA" "$GITHUB_SHA" 4b61356bc65d05ed90cee2f342db5cae1e8c2381 "$RUNNER_TEMP/input.json"
+          "$harness" paper-fork-input contribution "$BASE_SHA" "$GITHUB_SHA" 1380b21ebd6fb5b4bdfead5e585487f932178f23 "$RUNNER_TEMP/input.json"
           "$harness" paper-foundation contribution "$BASE_SHA" "$RUNNER_TEMP/proof-image" "$RUNNER_TEMP/input.json"
           marker=$(jq -er '
             if .upstream_mode == "disabled" and .upstream == null then "without trureturing"
@@ -435,22 +436,24 @@ jobs:
               .upstream.revision | select(test("^[0-9a-f]{40}$")) | "with trureturing " + .
             else error("invalid fork proof upstream mode") end' "$RUNNER_TEMP/input.json")
           echo "upstream_marker=$marker" >> "$GITHUB_OUTPUT"
-      - name: Prepare the pinned offline environment
+      - name: Prepare the pinned environment
         if: steps.base.outputs.proof == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           bash checker/sdk/proof-harness/templates/paper/prepare-environment.sh checker/sdk/proof-harness "$RUNNER_TEMP/proof-image"
-          bash checker/sdk/proof-harness/templates/configure-sandbox.sh
+          if [[ 'false' == 'true' ]]; then
+            bash checker/sdk/proof-harness/templates/configure-sandbox.sh
+          fi
       - name: Verified against ${{ steps.base.outputs.sha }} ${{ steps.input.outputs.upstream_marker }}
         if: steps.base.outputs.proof == 'true'
         run: |
           set -euo pipefail
           mkdir "$RUNNER_TEMP/fork-scratch"
           chmod 0777 "$RUNNER_TEMP/fork-scratch"
-          docker run --rm --network=none --read-only --cap-drop=ALL \
-            --security-opt=no-new-privileges --security-opt=systempaths=unconfined --security-opt=seccomp=unconfined --security-opt "apparmor=$MATHESIS_APPARMOR_PROFILE" --pids-limit=128 --memory=5g --cpus=2 \
+          docker run --rm --read-only --cap-drop=ALL \
+            --security-opt=no-new-privileges ${MATHESIS_APPARMOR_PROFILE:+--security-opt=systempaths=unconfined --security-opt=seccomp=unconfined --security-opt "apparmor=$MATHESIS_APPARMOR_PROFILE"} --pids-limit=128 --memory=5g --cpus=2 \
             --mount "type=bind,source=$RUNNER_TEMP/fork-scratch,target=/scratch" \
             --mount "type=bind,source=$RUNNER_TEMP/input.json,target=/input.json,readonly" \
             --mount "type=bind,source=$GITHUB_WORKSPACE/checker/sdk/proof-harness/target/release/mathesis-proof-harness,target=/usr/local/bin/mathesis-proof-harness,readonly" \

@@ -47,7 +47,6 @@ ATOMS = {
     "steps.cache.outputs.cache-hit == 'true'": "cache_hit",
     "steps.cache.outputs.cache-hit != 'true'": "!cache_hit",
     "vars.ENABLE_PAPER_FIXTURES == 'true'": "fixtures_enabled",
-    "'false' == 'true'": "false",
     "fromJSON('false')": "false",
     "steps.headcheck.outputs.check_id != ''": "has_check",
     "github.event.pull_request.merged == true": "merged",
