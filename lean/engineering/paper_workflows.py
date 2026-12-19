@@ -46,6 +46,8 @@ ATOMS = {
     "steps.plan.outcome == 'success'": "planned",
     "steps.cache.outputs.cache-hit == 'true'": "cache_hit",
     "steps.cache.outputs.cache-hit != 'true'": "!cache_hit",
+    "vars.ENABLE_PAPER_FIXTURES == 'true'": "fixtures_enabled",
+    "fromJSON('false')": "false",
     "steps.headcheck.outputs.check_id != ''": "has_check",
     "github.event.pull_request.merged == true": "merged",
     "github.event.workflow_run.conclusion == 'success'": "origin_success",
@@ -66,16 +68,18 @@ OFFICIAL = """!cancelled && !(classified && preparation) && (if pr { !draft && (
 FORK = "prior && fork && branch && !deleted && (push || manual)"
 PRESERVE = "prior && (manual || merged || (completion && origin_success && (origin_pr || origin_push || origin_manual)))"
 
+PROOF_STEP = "Check the submitted proof against the fixed target"
 CHECK_STEPS = {
     "Attach the contribution gate to the actual PR head": "prior && pr",
     "Read candidate Git objects and select the target": "prior && pr",
     "Restore only an exact trusted foundation cache": "prior && (push || manual)",
     "Load the cached Mathlib environment": "prior && cache_hit",
-    "Prepare the pinned offline environment": "prior && !cache_hit",
+    "Prepare the pinned environment": "prior && !cache_hit",
     "Save trusted foundations only from the protected default branch": "prior && push && !cache_hit",
     "actions/cache/save": "prior && push && !cache_hit",
-    "Exercise real proof acceptance and rejection in the sandbox": "prior && !pr",
-    "Check the exact proof in the offline sandbox": "prior && pr && solution",
+    "Configure the disposable runner for Comparator namespaces": "false",
+    "Exercise real proof acceptance and rejection": "prior && fixtures_enabled && !pr",
+    PROOF_STEP: "prior && pr && solution",
     "Extract target statements for maintenance validation": "prior && (!pr || maintenance)",
     "Preserve actual inputs and receipts": "!pr || planned",
     "Clean disposable sources and build scratch": "true",
@@ -87,7 +91,7 @@ FORK_STEPS = {
     "actions/checkout": "prior && solution_delta",
     "dtolnay/rust-toolchain": "prior && solution_delta",
     "Build the pinned checker and prepare the exact solution": "prior && solution_delta",
-    "Prepare the pinned offline environment": "prior && solution_delta",
+    "Prepare the pinned environment": "prior && solution_delta",
     'Verified against ${{ steps.base.outputs.sha }} ${{ steps.input.outputs.upstream_marker }}': "prior && solution_delta",
 }
 
@@ -209,7 +213,7 @@ def source(proof, publish, revision):
     require(script[0] == "set -euo pipefail" and script[1] == 'if [[ "$GITHUB_EVENT_NAME" == pull_request_target ]]; then'
             and script[script.index("fi") + 1:] == [
         'case "$ORIGIN_EVENT" in',
-        "  pull_request_target) evidence_step='Check the exact proof in the offline sandbox' ;;",
+        f"  pull_request_target) evidence_step='{PROOF_STEP}' ;;",
         "  push|workflow_dispatch) evidence_step='Extract target statements for maintenance validation' ;;",
         "  *) exit 1 ;;",
         "esac",
@@ -239,7 +243,6 @@ def source(proof, publish, revision):
         *step_guards("official", check, CHECK_STEPS, {
             "actions/checkout",
             "dtolnay/rust-toolchain", "Build the trusted checker", "Extract the pinned foundation from Git data",
-            "Configure the disposable runner for Comparator namespaces",
         }),
         *step_guards("fork", fork, FORK_STEPS),
         *step_guards("preserve", preserve, {

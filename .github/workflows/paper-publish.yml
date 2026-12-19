@@ -57,7 +57,7 @@ jobs:
             exit 0
           fi
           case "$ORIGIN_EVENT" in
-            pull_request_target) evidence_step='Check the exact proof in the offline sandbox' ;;
+            pull_request_target) evidence_step='Check the submitted proof against the fixed target' ;;
             push|workflow_dispatch) evidence_step='Extract target statements for maintenance validation' ;;
             *) exit 1 ;;
           esac
@@ -80,7 +80,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: the-omega-institute/mathesis
-          ref: 4b61356bc65d05ed90cee2f342db5cae1e8c2381
+          ref: 1380b21ebd6fb5b4bdfead5e585487f932178f23
           persist-credentials: false
       - if: github.event_name == 'workflow_dispatch' || steps.origin.outputs.produced == 'true'
         uses: dtolnay/rust-toolchain@1961bfc0c4a8bf07e0a0c98e1e2459c642ea70a0
@@ -93,4 +93,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          sdk/proof-harness/target/release/mathesis-proof-harness paper-publish "$GITHUB_EVENT_PATH" "$GITHUB_REPOSITORY" 4b61356bc65d05ed90cee2f342db5cae1e8c2381
+          sdk/proof-harness/target/release/mathesis-proof-harness paper-publish "$GITHUB_EVENT_PATH" "$GITHUB_REPOSITORY" 1380b21ebd6fb5b4bdfead5e585487f932178f23
