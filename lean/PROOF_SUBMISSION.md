@@ -85,11 +85,11 @@ git push -u origin HEAD
 Open **Paper target contribution** in your fork’s Actions tab. Choose the run
 for the branch and commit you pushed and open its **Fork proof precheck** job. If you enabled Actions after the push, select
 **Run workflow** and choose that branch. Read the failed Lean step to fix a
-rejected solution, then push the correction. The check sandbox gives Lean and the
-second kernel 5 GB of memory and 2 CPUs. A large kernel computation, such as a
-`decide +kernel` certificate, can pass locally and still be killed there with
-“nanoda exited with 137”. Split it into smaller lemmas. Once the precheck succeeds, open
-a PR against the topic’s registered default branch.
+rejected solution, then push the correction. The offline sandbox limits each
+check to 5 GiB of memory and 2 CPUs. If a large computation such as a
+`decide +kernel` certificate exceeds these limits, split it into smaller lemmas.
+Once the precheck succeeds, open a PR against the topic’s registered default
+branch. Only the topic’s formal check produces the proof receipt.
 
 If you opened a PR early, wait for the precheck to pass on your latest commit.
 Then close the old PR and open a new one from the same branch, or click
@@ -222,7 +222,7 @@ For an Agent-assisted proof, update, issue, review or comment, follow the reposi
 | Exact trusted input | The base registry, original source blob, fixed target bytes/digest, environment and checker pin bind repository, PR, contributor, base/head and input digest. A stale or changed binding fails. |
 | Proof-only scope | One ready target and its proof/helpers. A proof mixed with a target, source, dependency, workflow or other target edit fails planning. A maintenance-only green check has no proof shard and awards no proof credit. |
 | Restricted execution | The trusted base workflow reads candidate Git objects as data. Candidate Lean runs in a credential-free offline, resource-bounded sandbox; candidate scripts and workflows never execute on the host. |
-| Exact theorem and escapes | Comparator requires the exact proposition or negation, Lean kernel and NanoDa acceptance, permitted standard axioms only, and the existing independent compiler checks. Wrong types, `sorry`, new axioms, forbidden syntax/imports ([text rules](#text-rules-checked-before-lean-runs)) or a missing sandbox/checker fail closed. |
+| Exact theorem and escapes | Comparator checks the exact proposition or its negation. Lean4Human uses only the Lean 4 kernel for replay. The compiler checks and restrictions on standard axioms still apply. Wrong types, `sorry`, new axioms, forbidden syntax/imports ([text rules](#text-rules-checked-before-lean-runs)) or a missing sandbox/checker fail closed. |
 | Original evidence | Preserve `plan.json`, `receipt.json`, `kernel.log`, actual workflow/run/attempt and artifact digest. The publisher validates and retains the original assets at `paper-proof-pr-<number>-<head>`; another target/head's receipt cannot substitute. |
 | Contribution and credit | A conforming proof needs no repeated mathematical approval. Mathesis consumes the preserved original evidence, attributes the actual contributor and applies existing eligibility/deduplication rules. A green badge alone is not the evidence or a promise of a ranked point. |
 
@@ -270,5 +270,7 @@ PR 作者在正文确认对原创贡献采用 CC BY 4.0，并列出纳入的第�
 字样却不是单独一条导入的行（例如注释里的 important），都会导致预检失败。
 [完整列表](#text-rules-checked-before-lean-runs)
 
-以当前提交的 Mathesis paper proof 检查及原始证据为准；失败后在同一 PR
-修正。CI 核验准确命题，贡献归属和榜单资格按现有规则处理。
+Fork 预检通过后，题仓在离线沙箱中核对原命题或其否定，只用 Lean 4 内核回放证明，
+并检查编译结果和所用公理。以当前提交的 Mathesis paper proof 正式检查为准，
+核对同一次运行、同一次尝试的 `plan.json`、`proof-output/receipt.json` 和
+`proof-output/kernel.log`。失败后在同一 PR 修正。贡献归属和榜单资格按现有规则处理。
