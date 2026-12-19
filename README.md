@@ -8,7 +8,9 @@ Use this template to host one closed formalizable Lean 4 proposition `P`. The ta
 
 **Mathematics** and **Quantum & Theoretical Physics** lead the catalogue. Mathematical topics span number theory, combinatorics, graph theory, algebra, geometry, analysis, and probability. Physics topics include quantum information, Bell nonlocality, quantum channels, mathematical physics, bosonic Hamiltonian spectra, and statistical mechanics. Computation and any axiomatic science can contribute claims under the same closed-proposition criterion.
 
-Each topic repository contributes one frozen proposition `P` to the Human Knowledge Graph. Its permanent problem ID leads back to the exact source and location. Inventories map relationships across a work’s statements, including reuse of existing results and derivation from other statements in the same work. The topic’s proof workflow replays the submission with the Lean 4 kernel in an offline sandbox and preserves the verification plan, receipt and kernel log from the same run attempt.
+Each topic repository contributes one frozen proposition `P` to the Human Knowledge Graph. Its permanent problem ID leads back to the exact source and location. Inventories map relationships across a work’s statements, including reuse of existing results and derivation from other statements in the same work.
+
+The proof workflow must compile the submission with Lean 4 in an offline sandbox, check the exact proposition or its negation and enforce the allowed axioms. Three independent Mathesis options default to off under the [proof submission policy](lean/PROOF_SUBMISSION.md#what-the-trusted-ci-standard-requires). They control NanoDa, a second Lean kernel replay and extra offline examples. Check the plan, receipt and kernel log from the same run attempt to see what actually ran.
 
 Browse the Lean4Human problem catalog. [English catalog](https://lean4human.org/en/problems) · [简体中文题库](https://lean4human.org/zh/problems)
 
@@ -58,7 +60,9 @@ Lean4Human 致力于发现未知命题，共同构建**机器可核验的人类�
 
 **数学**与**量子及理论物理**是题库的主要领域。数学涵盖数论、组合数学、图论、代数、几何、分析和概率。物理涵盖量子信息、Bell 非定域性、量子信道、数理物理、玻色哈密顿量的谱和统计力学。计算科学和其他公理化科学的主张也适用同一闭合命题准入条件。
 
-每个题仓在 Lean4Human 的人类知识图谱中保存一个已冻结的命题 `P`。通过永久题号可回查命题的确切来源及原文定位。作品清单记录陈述之间的关系，包括复用已有结果和从同一作品的其他条目推导。题仓的证明工作流在离线沙箱中用 Lean 4 内核回放提交的证明，保存同一次运行、同一次尝试的验证计划、回执和内核日志。
+每个题仓在 Lean4Human 的人类知识图谱中保存一个已冻结的命题 `P`。通过永久题号可回查命题的确切来源及原文定位。作品清单记录陈述之间的关系，包括复用已有结果和从同一作品的其他条目推导。
+
+题仓必须在离线沙箱中用 Lean 4 编译解答，核对证明的目标恰好是原命题或其否定，并检查所用公理是否在许可范围内。按[投稿规则](lean/PROOF_SUBMISSION.md#what-the-trusted-ci-standard-requires)，NanoDa、二次 Lean 内核回放和额外离线样例各由一个 Mathesis 通用开关控制，默认均关闭。核实实际执行了哪些检查时，请查看同一次运行、同一次尝试的验证计划、回执和内核日志。
 
 可在 Lean4Human 题库浏览命题。[简体中文题库](https://lean4human.org/zh/problems) · [English catalog](https://lean4human.org/en/problems)
 

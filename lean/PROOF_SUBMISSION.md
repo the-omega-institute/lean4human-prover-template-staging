@@ -222,7 +222,8 @@ For an Agent-assisted proof, update, issue, review or comment, follow the reposi
 | Exact trusted input | The base registry, original source blob, fixed target bytes/digest, environment and checker pin bind repository, PR, contributor, base/head and input digest. A stale or changed binding fails. |
 | Proof-only scope | One ready target and its proof/helpers. A proof mixed with a target, source, dependency, workflow or other target edit fails planning. A maintenance-only green check has no proof shard and awards no proof credit. |
 | Restricted execution | The trusted base workflow reads candidate Git objects as data. Candidate Lean runs in a credential-free offline, resource-bounded sandbox; candidate scripts and workflows never execute on the host. |
-| Exact theorem and escapes | Comparator checks the exact proposition or its negation. Lean4Human uses only the Lean 4 kernel for replay. The compiler checks and restrictions on standard axioms still apply. Wrong types, `sorry`, new axioms, forbidden syntax/imports ([text rules](#text-rules-checked-before-lean-runs)) or a missing sandbox/checker fail closed. |
+| Required proof checks | Lean 4 must compile the submission in the offline sandbox. The checker must match the exact proposition or its negation and allow only permitted standard axioms. A wrong type, `sorry`, a new axiom, [forbidden syntax or imports](#text-rules-checked-before-lean-runs) or a missing sandbox or checker blocks acceptance. |
+| Optional checks | The workflow must use separate Mathesis switches for NanoDa, a second Lean kernel replay and extra offline examples (`paper-self-test`). Each must default to off. Only report a pass when the same run attempt records that the check ran and succeeded. |
 | Original evidence | Preserve `plan.json`, `receipt.json`, `kernel.log`, actual workflow/run/attempt and artifact digest. The publisher validates and retains the original assets at `paper-proof-pr-<number>-<head>`; another target/head's receipt cannot substitute. |
 | Contribution and credit | A conforming proof needs no repeated mathematical approval. Mathesis consumes the preserved original evidence, attributes the actual contributor and applies existing eligibility/deduplication rules. A green badge alone is not the evidence or a promise of a ranked point. |
 
@@ -251,9 +252,9 @@ theorem wishpool_solution : wishpool_target_prop := by
 `theorem wishpool_solution : True := by trivial` proves the wrong proposition
 and must fail even though it elaborates. Leaving `sorry` must fail; adding an
 axiom must fail; changing `Target.lean` to make a proof work must fail planning.
-The existing `paper-self-test` exercises a real correct proof and a wrong-type
-proof in the prepared Linux sandbox. Native tests cover tampering and stale
-receipt bindings. The examples here are not records of running those checks.
+When explicitly enabled, `paper-self-test` checks synthetic examples such as
+the correct proof and the wrong-type proof in the offline sandbox. The topic
+still needs its own target check and the original receipt for each submitted proof.
 
 ### 使用 trureturing 定理
 
@@ -270,7 +271,11 @@ PR 作者在正文确认对原创贡献采用 CC BY 4.0，并列出纳入的第�
 字样却不是单独一条导入的行（例如注释里的 important），都会导致预检失败。
 [完整列表](#text-rules-checked-before-lean-runs)
 
-Fork 预检通过后，题仓在离线沙箱中核对原命题或其否定，只用 Lean 4 内核回放证明，
-并检查编译结果和所用公理。以当前提交的 Mathesis paper proof 正式检查为准，
-核对同一次运行、同一次尝试的 `plan.json`、`proof-output/receipt.json` 和
-`proof-output/kernel.log`。失败后在同一 PR 修正。贡献归属和榜单资格按现有规则处理。
+题仓必须在离线沙箱中用 Lean 4 编译解答，核对证明的目标恰好是原命题或其否定，
+并检查所用公理是否在许可范围内。NanoDa、二次 Lean 内核回放和额外离线样例
+（`paper-self-test`）须分别使用 Mathesis 通用开关，默认均关闭。
+未执行的检查不能记为通过。Fork 预检和样例结果都不能代替当前提交的正式证明回执。
+
+查看当前提交的 Mathesis paper proof 正式检查，核对同一次运行、同一次尝试的
+`plan.json`、`proof-output/receipt.json` 和 `proof-output/kernel.log`。
+失败后在同一 PR 修正。贡献归属和榜单资格按现有规则处理。
