@@ -118,7 +118,7 @@ jobs:
                         (.target_digest | type == "string" and test("^[0-9a-f]{64}$")))
                     end)
                  end);
-              initial_publication($current[0]; $previous[0]; $repo[0]; $commit[0]; $event[0]; "1380b21ebd6fb5b4bdfead5e585487f932178f23")') || exit 0
+              initial_publication($current[0]; $previous[0]; $repo[0]; $commit[0]; $event[0]; "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06")') || exit 0
           echo "preparation=$preparation" >> "$GITHUB_OUTPUT"
   admission:
     name: Fork proof admission
@@ -143,7 +143,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: the-omega-institute/mathesis
-          ref: 1380b21ebd6fb5b4bdfead5e585487f932178f23
+          ref: c3cc674c329f4bbd68aeccbe70e4f853dbaeba06
           path: checker
           persist-credentials: false
       - name: Read the fork proof result
@@ -208,7 +208,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: the-omega-institute/mathesis
-          ref: 1380b21ebd6fb5b4bdfead5e585487f932178f23
+          ref: c3cc674c329f4bbd68aeccbe70e4f853dbaeba06
           path: checker
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@1961bfc0c4a8bf07e0a0c98e1e2459c642ea70a0
@@ -236,7 +236,7 @@ jobs:
             fetch --no-tags --filter=blob:none origin "$HEAD_SHA"
           test "$(git -C contribution rev-parse FETCH_HEAD)" = "$HEAD_SHA"
           checker_revision=$(git -C checker rev-parse HEAD)
-          test "$checker_revision" = 1380b21ebd6fb5b4bdfead5e585487f932178f23
+          test "$checker_revision" = c3cc674c329f4bbd68aeccbe70e4f853dbaeba06
           upstream=()
           if [ "${FORK_PROOF_ADMITTED:-}" = true ]; then upstream+=("$FORK_UPSTREAM_BINDING"); fi
           checker/sdk/proof-harness/target/release/mathesis-proof-harness paper-plan \
@@ -412,7 +412,7 @@ jobs:
         if: steps.base.outputs.proof == 'true'
         with:
           repository: the-omega-institute/mathesis
-          ref: 1380b21ebd6fb5b4bdfead5e585487f932178f23
+          ref: c3cc674c329f4bbd68aeccbe70e4f853dbaeba06
           path: checker
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@1961bfc0c4a8bf07e0a0c98e1e2459c642ea70a0
@@ -428,7 +428,7 @@ jobs:
           set -euo pipefail
           cargo build --locked --release --manifest-path checker/sdk/proof-harness/Cargo.toml --package mathesis-proof-harness
           harness=checker/sdk/proof-harness/target/release/mathesis-proof-harness
-          "$harness" paper-fork-input contribution "$BASE_SHA" "$GITHUB_SHA" 1380b21ebd6fb5b4bdfead5e585487f932178f23 "$RUNNER_TEMP/input.json"
+          "$harness" paper-fork-input contribution "$BASE_SHA" "$GITHUB_SHA" c3cc674c329f4bbd68aeccbe70e4f853dbaeba06 "$RUNNER_TEMP/input.json"
           "$harness" paper-foundation contribution "$BASE_SHA" "$RUNNER_TEMP/proof-image" "$RUNNER_TEMP/input.json"
           marker=$(jq -er '
             if .upstream_mode == "disabled" and .upstream == null then "without trureturing"
