@@ -69,6 +69,12 @@ per PR, including all helpers needed by the proof. Do not leave `sorry`, proof
 holes or new axioms. Keep source, target, registry, dependencies and workflow
 policy fixed. Changes to those require the owner's separate maintenance route.
 
+In staging topics, the first solution PR may also include one [solution paper](../docs/layer-lean4human/SOLUTION-PAPER.md).
+Stage only `paper/note.tex` in addition to the Lean files. After the first solution
+lands, use a new PR from current `main` changing only that file. Link the original
+solution and receipt and keep the contributor and license declarations. The
+proof checklist below applies to PRs that change Lean.
+
 Enable Actions in your fork. Review the diff, stage the intended proof files and
 push your branch:
 
@@ -200,7 +206,7 @@ Third-party sources and licenses, if any:
 - [ ] I have the rights to license my original contributions in this proof PR under CC BY 4.0. I grant that license and have identified any incorporated third-party material and its license.
 ```
 
-- [ ] Only this target's `Solution.lean` and optional `Modules/**/*.lean` changed.
+- [ ] Changes are limited to this target's `Solution.lean`, optional `Modules/**/*.lean` and, for a first solution in staging, optional `paper/note.tex`.
 - [ ] The declaration has the full fixed proposition or its exact negation.
 - [ ] Every helper is included; no target/policy edits, holes or new axioms.
 
@@ -220,7 +226,7 @@ For an Agent-assisted proof, update, issue, review or comment, follow the reposi
 | Check | Actual success / meaningful failure |
 | --- | --- |
 | Exact trusted input | The base registry, original source blob, fixed target bytes/digest, environment and checker pin bind repository, PR, contributor, base/head and input digest. A stale or changed binding fails. |
-| Proof-only scope | One ready target and its proof/helpers. A proof mixed with a target, source, dependency, workflow or other target edit fails planning. A maintenance-only green check has no proof shard and awards no proof credit. |
+| Submission scope | One ready target and its proof/helpers, with an optional staging paper on first submission. A follow-up paper alone earns no new proof credit. A proof mixed with a target, source, dependency, workflow or other target edit fails planning. A maintenance-only green check has no proof shard and awards no proof credit. |
 | Restricted execution | The trusted base workflow reads candidate Git objects as data. It runs Lean without credentials in a resource-limited container with a read-only root filesystem and writable scratch space. It drops all capabilities and prevents privilege escalation. Network isolation is optional. Candidate scripts and workflows never execute on the host. |
 | Required proof checks | Lean 4 must compile the submission. The checker must match the exact proposition or its negation and allow only permitted standard axioms. A wrong type, `sorry`, a new axiom, [forbidden syntax or imports](#text-rules-checked-before-lean-runs) or a missing container or checker blocks acceptance. |
 | Optional checks | The default build omits a second Lean kernel replay and NanoDa. The extra examples are disabled by default. Report a pass only when the same run attempt records that the check ran and succeeded. The presence of `kernel.log` alone does not establish replay. |
@@ -262,8 +268,9 @@ Each submission still needs its own target check and original proof receipt.
 题仓默认使用 Mathlib。在本题 `Solution.lean` 的第一行写 `-- trureturing-ref: dev`，即可为这份证明启用官方 trureturing 的 `dev` 分支。也可以将 `dev` 替换为官方分支、标签或完整提交 SHA。把要用的模块导入本题解答或辅助文件。Fork 预检解析上游提交，题仓正式验证使用同一提交。要复验旧证明，可填入原始证明计划中的完整 SHA。上面的欧几里得引理示例只需导入 `D5.S3.Arith.EuclidLemma`，其中用到的素数定义来自 OmegaMath。[完整解答](#use-a-theorem-from-trureturing)
 
 中文：选择一个已就绪的目标，阅读完整命题、用途和原始来源。可使用自己的
-编辑器或 AI，只修改该目标的 Solution.lean 和 Modules 辅助证明文件，然后
-向论文仓库提交普通 PR。无需先去上游认领；浏览器编辑器只是可选工具。
+编辑器或 AI，修改该目标的 Solution.lean 和 Modules 辅助证明文件，向题仓提交普通 PR。
+预发布题仓的首解 PR 还可附一份自足的 UTF-8 文件 `paper/note.tex`，最大 256 KiB。
+首解合入后补稿，从当前 `main` 另开只改该文件的 PR，引用原解答和回执，保留署名和许可。无需先去上游认领；浏览器编辑器只是可选工具。
 PR 作者在正文确认对原创贡献采用 CC BY 4.0，并列出纳入的第三方材料及其许可。[内容共创协议](../PROJECT.md#内容共创协议)
 
 提交前注意检查器的文本规则：它在运行 Lean 之前按词扫描 `Solution.lean`，

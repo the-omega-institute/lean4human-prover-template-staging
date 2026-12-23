@@ -22,7 +22,7 @@ For Lean formalization, proofs, disproofs and proof repair, read and apply the t
 | --- | --- |
 | Shared skill or contribution protocol | Open a PR against the Lean4Human prover template’s `main`. Explain how a newly generated topic uses the change and link the selected checks. Shared Books convention changes belong in the Books template. |
 | Admit or revise a proposition | Use the topic maintainer’s target workflow. Record the original source, exact statement, assumptions and Mathesis admission evidence. [Proposition worksheet](lean/PROPOSITION.md) |
-| Prove or disprove an admitted proposition | Check existing issues and PRs before extended work. Coordinate overlapping proof approaches in the existing issue. Fork the topic repository and submit a PR from its protected default branch with the target’s solution and allowed Lean helpers. Report the target, direction, checks and original Mathesis receipt when available. [Proof submission](lean/PROOF_SUBMISSION.md) |
+| Prove or disprove an admitted proposition | Check existing issues and PRs before extended work. Coordinate overlapping proof approaches in the existing issue. Fork the topic repository and submit a PR from its protected default branch with the target’s solution and allowed Lean helpers. In staging, optionally include [one solution paper](docs/layer-lean4human/SOLUTION-PAPER.md) in that first PR or submit it alone after acceptance. Report the target, direction, checks and original Mathesis receipt when available. [Proof submission](lean/PROOF_SUBMISSION.md) |
 
 The portal automatically merges eligible proof and disproof PRs after CI passes. Once the first one lands, its author and contributors with write access to the topic repository can submit updates. The template itself uses its ordinary contribution checks. [Topic merge rules](#merge-rules-for-proof-prs)
 
@@ -62,7 +62,7 @@ Pages publishes a topic after a successful default-branch run of **Paper target 
 
 ### Register future proof files
 
-The template reserves four paths for the portal's fixed target ID, `proposition`. They cover the proposal, audit, solution and Lean helpers. The portal can admit a source without rewriting the root FILEMAP. For a manually registered target with another ID, add both proof selectors below to the existing `reserved_files` array, replacing `TARGET_ID` with that target's key. Register its source and admission evidence before opening proof submissions. Keep its solution absent until the first proof PR.
+The template reserves four paths for the portal's fixed target ID, `proposition`. They cover the proposal, audit, solution and Lean helpers. Staging topics additionally reserve `paper/note.tex` for the optional solution paper. The portal can admit a source without rewriting the root FILEMAP. For a manually registered target with another ID, add both proof selectors below to the existing `reserved_files` array, replacing `TARGET_ID` with that target's key. Register its source and admission evidence before opening proof submissions. Keep its solution absent until the first proof PR.
 
 ```json
 {
@@ -141,7 +141,7 @@ For Lean4Human topics, the proof merge rule takes effect after the proposition i
 | --- | --- |
 | 共享技能或共创协议 | 向 Lean4Human 题仓模板的 `main` 提 PR，说明新生成的题仓如何使用改动，并附适用检查。共享书库约定在 Books 模板修改。 |
 | 准入或修订命题 | 走题仓维护者的目标准入流程，登记原文、精确陈述、假设和 Mathesis 准入证据。[命题准备指南](lean/PROPOSITION.md) |
-| 证明或否证已准入命题 | 开展长推理前先查现有 Issue 和 PR。范围重叠时在原 Issue 分工。Fork 题仓，从受保护的默认分支创建工作分支，向题仓提交只含本题解答及允许的 Lean 辅助文件的 PR。注明目标、证明方向、实际检查及已取得的 Mathesis 原始回执。[解答提交指南](lean/PROOF_SUBMISSION.md) |
+| 证明或否证已准入命题 | 开展长推理前先查现有 Issue 和 PR。范围重叠时在原 Issue 分工。Fork 题仓，从受保护的默认分支创建工作分支，向题仓提交包含本题解答及允许的 Lean 辅助文件的 PR。预发布题仓可在首解 PR 附[一份解答论文](docs/layer-lean4human/SOLUTION-PAPER.md)，首解合入后另开只含论文的 PR。注明目标、证明方向、实际检查及已取得的 Mathesis 原始回执。[解答提交指南](lean/PROOF_SUBMISSION.md) |
 
 门户 App 自动合入通过 CI 且符合合并条件的证明或否证 PR。首个 PR 合入后，首证作者和对题仓有写权限的贡献者可以提交更新。模板仓自身沿用普通贡献检查。[题仓合并规则](#命题-pr-的合并规则)
 
@@ -177,7 +177,7 @@ Lean4Human 建仓时登记 `preparing` 并固定 `Target.lean`。有审核权限
 
 题仓在默认分支的准入提交通过 **Paper target contribution** 后发布 Pages。Pages 核对原始运行尝试、命题演绎和证据上传步骤。手动发布也要读取所选默认分支提交成功的推送验证。计划执行的书库维护、引用声明验证和预发布留在证明模板仓库。模板仓在自身默认分支的文件检查中验证实际安装，落地验收同时检查安装记录和 Pages 部署。题仓贡献者使用论文证明和发布工作流。
 
-模板为门户使用的固定目标键 `proposition` 预留四项登记，涵盖来源提案、审阅记录、解答和 Lean 辅助文件。门户准入时可以直接使用这些登记。手动登记其他目标键时，将示例中的两项证明预留追加到已有的 `reserved_files`，并用实际目标键替换 `TARGET_ID`。先登记原文和准入证据，首次证明 PR 再提交解答。**Template file checks** 核对文件登记，**Paper target contribution** 用 Lean 核验证明并保存回执。[登记示例](#register-future-proof-files)
+模板为门户使用的固定目标键 `proposition` 预留四项登记，涵盖来源提案、审阅记录、解答和 Lean 辅助文件。预发布题仓另为可选论文预留 `paper/note.tex`。门户准入时可以直接使用这些登记。手动登记其他目标键时，将示例中的两项证明预留追加到已有的 `reserved_files`，并用实际目标键替换 `TARGET_ID`。先登记原文和准入证据，首次证明 PR 再提交解答。**Template file checks** 核对文件登记，**Paper target contribution** 用 Lean 核验证明并保存回执。[登记示例](#register-future-proof-files)
 
 本模板及从它新建的题仓默认关闭 Dependabot 版本更新 PR。
 
