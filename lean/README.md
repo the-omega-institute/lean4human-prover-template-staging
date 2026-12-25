@@ -2,7 +2,7 @@
 
 1. Choose a ready target in `lean/targets.json`. Read its full statement, mathematical value and source, then the exact proposition in `lean/targets/TARGET_ID/Target.lean`.
 2. Fork/clone this paper repository and use your editor or your own AI to complete `lean/proofs/TARGET_ID/Solution.lean` and optional helpers under `lean/proofs/TARGET_ID/Modules/`. Replace `TARGET_ID` with the exact registry key.
-3. Open an ordinary pull request to this paper repository with only those changes. Read **Mathesis paper proof** on the current PR head and correct any rejection in the same PR.
+3. Open an ordinary pull request to this paper repository with those changes. In staging, the first solution can include [one optional paper](../docs/layer-lean4human/SOLUTION-PAPER.md). After acceptance submit the paper separately. Read **Mathesis paper proof** on the current PR head and correct any rejection in the same PR.
 
 The [proof-submission template](PROOF_SUBMISSION.md) gives the Git commands,
 copyable AI task, PR checklist, proof example, meaningful failures and exact CI

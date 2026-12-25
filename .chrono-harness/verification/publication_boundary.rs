@@ -154,6 +154,11 @@ fn verify_boundary() {
         (".github/problem-input.cjs", include_bytes!("../../.github/problem-input.cjs")),
         (".github/problem-input.json", include_bytes!("../../.github/problem-input.json")),
         (".github/problem-input.test.cjs", include_bytes!("../../.github/problem-input.test.cjs")),
+        (".github/solution-paper.cjs", include_bytes!("../../.github/solution-paper.cjs")),
+        (".github/solution-paper.test.cjs", include_bytes!("../../.github/solution-paper.test.cjs")),
+        (".github/solution-paper.sh", include_bytes!("../../.github/solution-paper.sh")),
+        (".github/solution-paper.test.sh", include_bytes!("../../.github/solution-paper.test.sh")),
+        (".github/workflows/layer-lean4human-solution-paper.yml", include_bytes!("../../.github/workflows/layer-lean4human-solution-paper.yml")),
         ("lean/targets.json", include_bytes!("../../lean/targets.json")),
     ];
     for &(path, bytes) in sources {
@@ -175,8 +180,12 @@ fn verify_boundary() {
         .arg("tools/tests/viz_server_hub.mjs").status().expect("test the catalogue HTTP response");
     assert!(hub_test.success(), "catalogue HTTP response test failed");
     let manuscript_tests = std::process::Command::new("node")
-        .arg("--test").arg(".github/problem-input.test.cjs").status().expect("test manuscript generator");
+        .args(["--test", ".github/problem-input.test.cjs", ".github/solution-paper.test.cjs"])
+        .status().expect("test manuscript generator and solution paper");
     assert!(manuscript_tests.success(), "manuscript generator tests failed");
+    let sandbox = std::process::Command::new("sh")
+        .arg(".github/solution-paper.test.sh").status().expect("test TeX sandbox");
+    assert!(sandbox.success(), "TeX sandbox checks failed");
 
     let interpreter = std::env::var_os("TBOOK_PYTHON").unwrap_or_else(|| "python3".into());
     let executable = std::env::current_exe().expect("locate publication check");

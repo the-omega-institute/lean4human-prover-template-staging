@@ -53,8 +53,8 @@ jobs:
             produced=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files?per_page=100" |
               jq -r 'if type == "array" and length > 0 and length < 100 and
                         all(.[]; (.filename | type) == "string")
-                     then any(.[]; (.filename | startswith("lean/proofs/")) or
-                                   ((.previous_filename // "") | startswith("lean/proofs/")))
+                     then any(.[]; (.filename | startswith("lean/proofs/") or . == "paper/note.tex") or
+                                   ((.previous_filename // "") | startswith("lean/proofs/") or . == "paper/note.tex"))
                      else true end')
             echo "produced=$produced" >> "$GITHUB_OUTPUT"
             exit 0
@@ -83,7 +83,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: the-omega-institute/mathesis
-          ref: c3cc674c329f4bbd68aeccbe70e4f853dbaeba06
+          ref: 2013bfc6f06d0a547d796402183209880f496026
           persist-credentials: false
       - if: github.event_name == 'workflow_dispatch' || steps.origin.outputs.produced == 'true'
         uses: dtolnay/rust-toolchain@1961bfc0c4a8bf07e0a0c98e1e2459c642ea70a0
@@ -96,4 +96,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          sdk/proof-harness/target/release/mathesis-proof-harness paper-publish "$GITHUB_EVENT_PATH" "$GITHUB_REPOSITORY" c3cc674c329f4bbd68aeccbe70e4f853dbaeba06
+          sdk/proof-harness/target/release/mathesis-proof-harness paper-publish "$GITHUB_EVENT_PATH" "$GITHUB_REPOSITORY" 2013bfc6f06d0a547d796402183209880f496026

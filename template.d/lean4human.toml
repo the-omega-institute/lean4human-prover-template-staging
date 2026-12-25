@@ -11,4 +11,10 @@ paths = [
   ".github/problem-input.cjs",
   ".github/problem-input.json",
   ".github/problem-input.test.cjs",
+  ".github/solution-paper.cjs",
+  ".github/solution-paper.test.cjs",
+  ".github/solution-paper.sh",
+  ".github/solution-paper.test.sh",
+  ".github/workflows/layer-lean4human-solution-paper.yml",
+  "docs/layer-lean4human/SOLUTION-PAPER.md",
 ]
