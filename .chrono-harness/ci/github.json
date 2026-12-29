@@ -101,8 +101,7 @@
     },
     "worktree_origin": {
       "retained_inputs": ".chrono-harness/state/inputs/retained.json",
-      "baseline_tool_recipe": ".config/mise/conf.d/chrono-harness.toml",
-      "source": "github-branch-publication",
+      "source": "github-fixed-head-publication",
       "initial_publication": {
         "owner_id": 366719152,
         "template_id": 1494331159,

@@ -59,6 +59,19 @@
       "reason": "The tbook project continues to publish. Its publication check verifies the release workflow that now executes the Copier installer acceptance. See the-omega-institute/trureturing-books-template#423."
     }
   ],
-  "migrations": [],
+  "migrations": [
+    {
+      "from_version": 4,
+      "to_version": 5,
+      "mappings": [],
+      "reason": "Preserve input IDs and locations. Capture tool versions and file digests at execution."
+    },
+    {
+      "from_version": 1,
+      "to_version": 2,
+      "mappings": [],
+      "reason": "Preserve judge IDs and ordering. Record executable identity in process receipts."
+    }
+  ],
   "historical_profiles": []
 }

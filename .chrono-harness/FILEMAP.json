@@ -26,7 +26,7 @@
     {"path": ".chrono-harness/install-tools.sh", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
     {"path": ".chrono-harness/judges-linux-x86_64.json", "owner": "host", "surface": "judge-policy", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
     {"path": ".chrono-harness/judges-macos-aarch64.json", "owner": "host", "surface": "judge-policy", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
-    {"path": ".chrono-harness/pr-policy.json", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.chrono-harness/setup.sh"}, {"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
+    {"path": ".chrono-harness/pr-policy.json", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.chrono-harness/setup.sh"}, {"kind": "runtime-input", "to": "file:tools/ci/harness_accept.py"}, {"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}], "verification": {"role": "data", "roots": []}},
     {"path": ".chrono-harness/projects.json", "owner": "host", "surface": "judge-policy", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:harness-projections"}], "verification": {"role": "data", "roots": []}},
     {"path": ".chrono-harness/rules.json", "owner": "maintenance", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}]},
     {"path": ".chrono-harness/setup.sh", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "runtime-input", "to": "file:.chrono-harness/verification/check.sh"}, {"kind": "test-execution", "to": "test:tbook"}, {"kind": "test-execution", "to": "test:template-manifest"}, {"kind": "test-execution", "to": "test:filemap-inventory"}], "verification": {"role": "program", "roots": [{"path": ".chrono-harness/verification/filemap_inventory.rs", "operation": "verify.filemap-inventory"}]}},
@@ -1389,97 +1389,97 @@
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-libstd-7d3c8b3343c9c95a",
+            "from": "input:rust-libstd-4bd8b0308e1f99f0",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-libpanic_unwind-ff93ac03b0a682c8",
+            "from": "input:rust-libpanic_unwind-072a34c08bc12667",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-libobject-a7ba6115ade4b705",
+            "from": "input:rust-libobject-4bcd85facf037eba",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-libmemchr-1ba61398ed2c734a",
+            "from": "input:rust-libmemchr-1fec00c701673c1f",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-libaddr2line-7b0f6e97825481e2",
+            "from": "input:rust-libaddr2line-8a038b7c45db2de3",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-libgimli-1a6fc8b0208bb8fc",
+            "from": "input:rust-libgimli-f25cf4fe518f4ef1",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-libcfg_if-9c6f2168fa87763d",
+            "from": "input:rust-libcfg_if-3f78c2c1d6f4bf9b",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-librustc_demangle-472a59a7b73a19f5",
+            "from": "input:rust-librustc_demangle-2dc77173c5a00d1a",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-libstd_detect-401278cbbb34fdda",
+            "from": "input:rust-libstd_detect-b61a9821b16fd66e",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-libhashbrown-4ff56eecd226607f",
+            "from": "input:rust-libhashbrown-0c4ccf5e6051bbdf",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-librustc_std_workspace_alloc-d8ea523cfa8887c8",
+            "from": "input:rust-librustc_std_workspace_alloc-0f74389fd2281667",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-libminiz_oxide-a7264d6b6be47ce0",
+            "from": "input:rust-libminiz_oxide-36f9af426a2a3c5c",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-libadler2-e2ce665ff67b57c0",
+            "from": "input:rust-libadler2-a392137aa95cb54e",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-libunwind-340d0bf6f5821f74",
+            "from": "input:rust-libunwind-fab0de4ea00c3e56",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-liblibc-7d5a06a231119d28",
+            "from": "input:rust-liblibc-c019e9cc1f859970",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-librustc_std_workspace_core-dfb2205f94d45e38",
+            "from": "input:rust-librustc_std_workspace_core-cf0c0bcf0b147c19",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-liballoc-85247acc020adff6",
+            "from": "input:rust-liballoc-9bca7f26d7d58ece",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-libcore-5cc9b44b3cc93987",
+            "from": "input:rust-libcore-66dcf66899dde14b",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-libcompiler_builtins-ea8da5fbd1b77660",
+            "from": "input:rust-libcompiler_builtins-71eea97a2e2810b5",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
@@ -1579,97 +1579,97 @@
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-libstd-7d3c8b3343c9c95a",
+            "from": "input:rust-libstd-4bd8b0308e1f99f0",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-libpanic_unwind-ff93ac03b0a682c8",
+            "from": "input:rust-libpanic_unwind-072a34c08bc12667",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-libobject-a7ba6115ade4b705",
+            "from": "input:rust-libobject-4bcd85facf037eba",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-libmemchr-1ba61398ed2c734a",
+            "from": "input:rust-libmemchr-1fec00c701673c1f",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-libaddr2line-7b0f6e97825481e2",
+            "from": "input:rust-libaddr2line-8a038b7c45db2de3",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-libgimli-1a6fc8b0208bb8fc",
+            "from": "input:rust-libgimli-f25cf4fe518f4ef1",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-libcfg_if-9c6f2168fa87763d",
+            "from": "input:rust-libcfg_if-3f78c2c1d6f4bf9b",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-librustc_demangle-472a59a7b73a19f5",
+            "from": "input:rust-librustc_demangle-2dc77173c5a00d1a",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-libstd_detect-401278cbbb34fdda",
+            "from": "input:rust-libstd_detect-b61a9821b16fd66e",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-libhashbrown-4ff56eecd226607f",
+            "from": "input:rust-libhashbrown-0c4ccf5e6051bbdf",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-librustc_std_workspace_alloc-d8ea523cfa8887c8",
+            "from": "input:rust-librustc_std_workspace_alloc-0f74389fd2281667",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-libminiz_oxide-a7264d6b6be47ce0",
+            "from": "input:rust-libminiz_oxide-36f9af426a2a3c5c",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-libadler2-e2ce665ff67b57c0",
+            "from": "input:rust-libadler2-a392137aa95cb54e",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-libunwind-340d0bf6f5821f74",
+            "from": "input:rust-libunwind-fab0de4ea00c3e56",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-liblibc-7d5a06a231119d28",
+            "from": "input:rust-liblibc-c019e9cc1f859970",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-librustc_std_workspace_core-dfb2205f94d45e38",
+            "from": "input:rust-librustc_std_workspace_core-cf0c0bcf0b147c19",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-liballoc-85247acc020adff6",
+            "from": "input:rust-liballoc-9bca7f26d7d58ece",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-libcore-5cc9b44b3cc93987",
+            "from": "input:rust-libcore-66dcf66899dde14b",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-libcompiler_builtins-ea8da5fbd1b77660",
+            "from": "input:rust-libcompiler_builtins-71eea97a2e2810b5",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
@@ -1874,97 +1874,97 @@
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-libstd-7d3c8b3343c9c95a",
+            "from": "input:rust-libstd-4bd8b0308e1f99f0",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-libpanic_unwind-ff93ac03b0a682c8",
+            "from": "input:rust-libpanic_unwind-072a34c08bc12667",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-libobject-a7ba6115ade4b705",
+            "from": "input:rust-libobject-4bcd85facf037eba",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-libmemchr-1ba61398ed2c734a",
+            "from": "input:rust-libmemchr-1fec00c701673c1f",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-libaddr2line-7b0f6e97825481e2",
+            "from": "input:rust-libaddr2line-8a038b7c45db2de3",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-libgimli-1a6fc8b0208bb8fc",
+            "from": "input:rust-libgimli-f25cf4fe518f4ef1",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-libcfg_if-9c6f2168fa87763d",
+            "from": "input:rust-libcfg_if-3f78c2c1d6f4bf9b",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-librustc_demangle-472a59a7b73a19f5",
+            "from": "input:rust-librustc_demangle-2dc77173c5a00d1a",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-libstd_detect-401278cbbb34fdda",
+            "from": "input:rust-libstd_detect-b61a9821b16fd66e",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-libhashbrown-4ff56eecd226607f",
+            "from": "input:rust-libhashbrown-0c4ccf5e6051bbdf",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-librustc_std_workspace_alloc-d8ea523cfa8887c8",
+            "from": "input:rust-librustc_std_workspace_alloc-0f74389fd2281667",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-libminiz_oxide-a7264d6b6be47ce0",
+            "from": "input:rust-libminiz_oxide-36f9af426a2a3c5c",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-libadler2-e2ce665ff67b57c0",
+            "from": "input:rust-libadler2-a392137aa95cb54e",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-libunwind-340d0bf6f5821f74",
+            "from": "input:rust-libunwind-fab0de4ea00c3e56",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-liblibc-7d5a06a231119d28",
+            "from": "input:rust-liblibc-c019e9cc1f859970",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-librustc_std_workspace_core-dfb2205f94d45e38",
+            "from": "input:rust-librustc_std_workspace_core-cf0c0bcf0b147c19",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-liballoc-85247acc020adff6",
+            "from": "input:rust-liballoc-9bca7f26d7d58ece",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-libcore-5cc9b44b3cc93987",
+            "from": "input:rust-libcore-66dcf66899dde14b",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-libcompiler_builtins-ea8da5fbd1b77660",
+            "from": "input:rust-libcompiler_builtins-71eea97a2e2810b5",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
@@ -2094,192 +2094,192 @@
             "to": "file:tools/tbook/site.py"
           },
           {
-            "from": "input:rust-libaddr2line-e677dca3e2f8f084",
+            "from": "input:rust-libaddr2line-e28209b8a8ba3cfb",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-libadler2-8cf0f3f2f1ca45ef",
+            "from": "input:rust-libadler2-575b9285f485d3d9",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-liballoc-c96559a71b457e0d",
+            "from": "input:rust-liballoc-bc8ce9c1c0b83126",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-libcfg_if-4edb5643e19b9d8c",
+            "from": "input:rust-libcfg_if-f1c677317d5b2456",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-libcompiler_builtins-509456429c759ecd",
+            "from": "input:rust-libcompiler_builtins-7d3c5a9ad01e4f35",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-libcore-a6ee5e65cbfb3a82",
+            "from": "input:rust-libcore-81b60a446afee569",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-libgimli-d2a4493530cdeb33",
+            "from": "input:rust-libgimli-70915ec665de4210",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-libhashbrown-c5394667b213f2c8",
+            "from": "input:rust-libhashbrown-21ac44d49e472a93",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-liblibc-9f0ce7408ee0ef11",
+            "from": "input:rust-liblibc-60a524a13f0a3ace",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-libmemchr-a407e6519bcf1bbb",
+            "from": "input:rust-libmemchr-925849927dd568b0",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-libminiz_oxide-e3a27b24d948ffe9",
+            "from": "input:rust-libminiz_oxide-adb338f0713f5ea4",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-libobject-e3d0871761a622ea",
+            "from": "input:rust-libobject-f26ce6e2a0f5577b",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-libpanic_unwind-446528f4dd58176f",
+            "from": "input:rust-libpanic_unwind-e983150536004514",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-librustc_demangle-ce6a87af66ec6ebd",
+            "from": "input:rust-librustc_demangle-e0f543d666da7f25",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-librustc_std_workspace_alloc-a8c6c701828a2c18",
+            "from": "input:rust-librustc_std_workspace_alloc-3ddfc72648a7b0ec",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-librustc_std_workspace_core-1d05f239abeb164b",
+            "from": "input:rust-librustc_std_workspace_core-4b0714c56eea4fd9",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-libstd-5b7294fd1957169d",
+            "from": "input:rust-libstd-3bb7ccccee13ac74",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-libstd_detect-09542c0c94860075",
+            "from": "input:rust-libstd_detect-56e1ebc84b6b91be",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-libunwind-da52949f5823d29e",
+            "from": "input:rust-libunwind-4408af4fe84af0f4",
             "kind": "test-execution",
             "to": "test:harness-projections"
           },
           {
-            "from": "input:rust-libaddr2line-e677dca3e2f8f084",
+            "from": "input:rust-libaddr2line-e28209b8a8ba3cfb",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-libadler2-8cf0f3f2f1ca45ef",
+            "from": "input:rust-libadler2-575b9285f485d3d9",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-liballoc-c96559a71b457e0d",
+            "from": "input:rust-liballoc-bc8ce9c1c0b83126",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-libcfg_if-4edb5643e19b9d8c",
+            "from": "input:rust-libcfg_if-f1c677317d5b2456",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-libcompiler_builtins-509456429c759ecd",
+            "from": "input:rust-libcompiler_builtins-7d3c5a9ad01e4f35",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-libcore-a6ee5e65cbfb3a82",
+            "from": "input:rust-libcore-81b60a446afee569",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-libgimli-d2a4493530cdeb33",
+            "from": "input:rust-libgimli-70915ec665de4210",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-libhashbrown-c5394667b213f2c8",
+            "from": "input:rust-libhashbrown-21ac44d49e472a93",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-liblibc-9f0ce7408ee0ef11",
+            "from": "input:rust-liblibc-60a524a13f0a3ace",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-libmemchr-a407e6519bcf1bbb",
+            "from": "input:rust-libmemchr-925849927dd568b0",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-libminiz_oxide-e3a27b24d948ffe9",
+            "from": "input:rust-libminiz_oxide-adb338f0713f5ea4",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-libobject-e3d0871761a622ea",
+            "from": "input:rust-libobject-f26ce6e2a0f5577b",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-libpanic_unwind-446528f4dd58176f",
+            "from": "input:rust-libpanic_unwind-e983150536004514",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-librustc_demangle-ce6a87af66ec6ebd",
+            "from": "input:rust-librustc_demangle-e0f543d666da7f25",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-librustc_std_workspace_alloc-a8c6c701828a2c18",
+            "from": "input:rust-librustc_std_workspace_alloc-3ddfc72648a7b0ec",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-librustc_std_workspace_core-1d05f239abeb164b",
+            "from": "input:rust-librustc_std_workspace_core-4b0714c56eea4fd9",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-libstd-5b7294fd1957169d",
+            "from": "input:rust-libstd-3bb7ccccee13ac74",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-libstd_detect-09542c0c94860075",
+            "from": "input:rust-libstd_detect-56e1ebc84b6b91be",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
           {
-            "from": "input:rust-libunwind-da52949f5823d29e",
+            "from": "input:rust-libunwind-4408af4fe84af0f4",
             "kind": "test-execution",
             "to": "test:filemap-inventory"
           },
@@ -2829,97 +2829,97 @@
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-libaddr2line-e677dca3e2f8f084",
+            "from": "input:rust-libaddr2line-e28209b8a8ba3cfb",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-libadler2-8cf0f3f2f1ca45ef",
+            "from": "input:rust-libadler2-575b9285f485d3d9",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-liballoc-c96559a71b457e0d",
+            "from": "input:rust-liballoc-bc8ce9c1c0b83126",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-libcfg_if-4edb5643e19b9d8c",
+            "from": "input:rust-libcfg_if-f1c677317d5b2456",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-libcompiler_builtins-509456429c759ecd",
+            "from": "input:rust-libcompiler_builtins-7d3c5a9ad01e4f35",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-libcore-a6ee5e65cbfb3a82",
+            "from": "input:rust-libcore-81b60a446afee569",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-libgimli-d2a4493530cdeb33",
+            "from": "input:rust-libgimli-70915ec665de4210",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-libhashbrown-c5394667b213f2c8",
+            "from": "input:rust-libhashbrown-21ac44d49e472a93",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-liblibc-9f0ce7408ee0ef11",
+            "from": "input:rust-liblibc-60a524a13f0a3ace",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-libmemchr-a407e6519bcf1bbb",
+            "from": "input:rust-libmemchr-925849927dd568b0",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-libminiz_oxide-e3a27b24d948ffe9",
+            "from": "input:rust-libminiz_oxide-adb338f0713f5ea4",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-libobject-e3d0871761a622ea",
+            "from": "input:rust-libobject-f26ce6e2a0f5577b",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-libpanic_unwind-446528f4dd58176f",
+            "from": "input:rust-libpanic_unwind-e983150536004514",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-librustc_demangle-ce6a87af66ec6ebd",
+            "from": "input:rust-librustc_demangle-e0f543d666da7f25",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-librustc_std_workspace_alloc-a8c6c701828a2c18",
+            "from": "input:rust-librustc_std_workspace_alloc-3ddfc72648a7b0ec",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-librustc_std_workspace_core-1d05f239abeb164b",
+            "from": "input:rust-librustc_std_workspace_core-4b0714c56eea4fd9",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-libstd-5b7294fd1957169d",
+            "from": "input:rust-libstd-3bb7ccccee13ac74",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-libstd_detect-09542c0c94860075",
+            "from": "input:rust-libstd_detect-56e1ebc84b6b91be",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },
           {
-            "from": "input:rust-libunwind-da52949f5823d29e",
+            "from": "input:rust-libunwind-4408af4fe84af0f4",
             "kind": "test-execution",
             "to": "test:paper-policy-tests"
           },

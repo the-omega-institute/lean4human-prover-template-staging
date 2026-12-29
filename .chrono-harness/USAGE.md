@@ -2,11 +2,11 @@
 
 The Chrono Harness index describes the components and links to their development repositories and examples. [Chrono Harness for users and developers](https://github.com/chrono-harness/chrono-harness-main)
 
-Use `main` for both development and stable releases. This repository selects `cache`, `ci`, `diagnostics`, `distribution`, `harness`, `host-bootstrap`, `host-release`, `inputs`, `instructions`, `judge-ci`, `judge-cost`, `judge-filemap`, `judge-mixed`, `judge-projects`, `judge-routes`, `judge-workflow`, `pr`, `test-git`, `worktree` and `verus`.
+Use `main` for both development and stable releases. This repository selects `cache`, `ci`, `diagnostics`, `distribution`, `harness`, `host-bootstrap`, `host-release`, `inputs`, `instructions`, `judge-ci`, `judge-cost`, `judge-filemap`, `judge-mixed`, `judge-projects`, `registration`, `judge-routes`, `judge-workflow`, `pr`, `test-git`, `worktree` and `verus`.
 
 [Organization contribution guidelines](https://github.com/chrono-harness/chrono-harness-instructions/blob/dev/docs/contributing.md)
 
-On first checkout, run `mise trust` and `mise run harness-setup`. The default installation policy is `stable`, so each installation selects the latest stable release of each tool. Set individual tool channels or exact tags under `tool_versions` in the Copier answers. For a one-time override, run `CHRONO_TOOL_CHANNEL=preview mise run harness-setup` to install the latest preview of each selected organization tool. You can also use `stable` or an exact `v` tag. Run setup without the override to restore the repository's choices. Book CI installs the tools selected for each job. The Books template publisher checks its installation and host binding on Ubuntu when it publishes a tag. [Pinned recipes](../.config/mise/conf.d/chrono-harness.toml)
+On first checkout, run `mise trust` and `mise run harness-setup`. The default installation policy is `stable`, so each installation selects the latest stable release of each tool. The [website contract](../PROJECT.md) protects both Copier answers in this template. For a one-time override, run `CHRONO_TOOL_CHANNEL=preview mise run harness-setup` to install the latest preview of each selected organization tool. You can also use `stable` or an exact `v` tag. Run setup without the override to restore the repository's choices. Book CI installs the tools selected for each job. The Books template publisher checks its installation and host binding on Ubuntu when it publishes a tag. [Pinned recipes](../.config/mise/conf.d/chrono-harness.toml)
 
 Refresh the root guide with `mise run harness-setup`. In `.chrono-harness/rules.json`, select rule IDs using `all` with optional `exclude`, `only` with `include`, or `off` to disable inheritance.
 
@@ -14,7 +14,22 @@ Run `mise exec -- chrono-pr pr-reminders` to view local reminders. Run `mise exe
 
 First setup reads the current checkout's `origin` and default branch. The Books template updates its shared files from the official source using Copier 9.19.1. This template selects English. The selected tag and host settings are in `.chrono-harness/template-answers.yml`. Downstream book repositories receive the managed manifest through `./tbook template update`. [Official Copier source](https://github.com/chrono-harness/chrono-harness-copier/tree/0b5037f2cf8ee42df59c5b2ea3994b7a18ebfaac) · [Template upgrade guide](../docs/UPGRADING.md)
 
-The Linux and macOS configurations register verified tools, runtimes and unresolved inputs for each operation. On macOS, the proof operations use clang, ld and the SDK from the selected Xcode installation. Maintainers can use `DEVELOPER_DIR` to select a different installation of the same toolchain. The platform configuration registers the SDK name, members, links and file digests. The runtime snapshot records the paths actually resolved.
+## Native checks in Lean4Human topics
+
+The root setup installs the stable Chrono tools. Linux x86_64 and macOS arm64 use configuration schema 5 and judge registry schema 2. Installation verifies the published SHA-256 digests. Native checks capture the tool versions and file digests at run time. The separate [Mathesis layout check](../README.md#set-up-a-workspace) uses the pinned Runner in `lean/engineering`.
+
+If a topic still uses schema 4, its maintainer must migrate the platform configurations, both judge registries, workflow migrations, tool recipes and CI registration together before using the current stable tools. Preserve the topic's origin, both repository bindings, target registry, proofs and publication history. Setup alone does not migrate a topic. Review the [migration record](https://github.com/the-omega-institute/lean4human-prover-template/issues/166) for the tested revisions.
+
+After setup, start a worktree from the migrated default branch. Choose an unused name and destination.
+
+```sh
+mise exec -- chrono-worktree start --host-root . --config .chrono-harness/worktree.json \
+  --kind feature --name proof-check --path "$PWD/../proof-check"
+```
+
+Run setup in the new worktree and commit the intended change before running `mise exec -- .chrono-harness/bin/chrono-harness check`. Keep the recorded origin with that worktree. A successful installation alone provides no verdict on a change.
+
+The Linux and macOS configurations register tools, runtimes and unresolved inputs for each operation. On macOS, the proof operations use clang, ld and the SDK from the selected Xcode installation. Maintainers can use `DEVELOPER_DIR` to select a different installation of the same toolchain. The platform configuration registers the SDK name, members and links. The runtime snapshot records the paths actually resolved.
 
 ## Book development environment
 
@@ -24,7 +39,7 @@ From the book repository root, run `mise -E books exec python node -- ./tbook do
 
 In a book workspace, run `mise run harness-check --list` to see changed paths, FILEMAP dependencies and selected tests. By default, the scope runs from the branch point with `origin/main` to the working tree, including uncommitted files. Use `--base <ref>` to select a baseline. Run `mise run harness-check` to execute the selected book tests and, in the template repository, to check the managed manifest and generated setup scripts.
 
-On a fixed commit with registered provenance, run `.chrono-harness/bin/chrono-harness check --unit book` for native checks on ordinary manuscript changes. Both platforms call the book repository's registered Python entry point directly. To check the local machine against all registered inputs, run `.chrono-harness/bin/chrono-harness check`. CI uses the same entry point with `--unit book` or `--unit publication`. The corresponding `.chrono-harness/state/<unit>/check.json` records the actual baseline, candidate commit, judge state and test results. Checks select the configuration for the operating system and architecture and verify registered tool versions and required inputs. Ordinary book operations on macOS use the Python selected by `./tbook`, require Python 3.11 or later, and report the actual version and path on standard error. Exact replay for a native proof verifies the interpreter and runtime libraries against its tool registration. [Platform configuration](config.json)
+On a fixed commit with registered provenance, run `.chrono-harness/bin/chrono-harness check --unit book` for native checks on ordinary manuscript changes. Both platforms call the book repository's registered Python entry point directly. To check the local machine against all registered inputs, run `.chrono-harness/bin/chrono-harness check`. CI uses the same entry point with `--unit book` or `--unit publication`. The corresponding `.chrono-harness/state/<unit>/check.json` records the actual baseline, candidate commit, judge state and test results. Checks select the configuration for the operating system and architecture and record actual tool versions and verify required inputs. Ordinary book operations on macOS use the Python selected by `./tbook`, require Python 3.11 or later, and report the actual version and path on standard error. Exact replay for a native proof verifies the interpreter and runtime libraries against its tool registration. [Platform configuration](config.json)
 
 The Books publisher installs and verifies the bound host on Linux in its own tag workflow after checking the manifest. That job compares the setup and Copier projections. The native file-checks workflow assigns only book and publication units. Ordinary books run their registered FILEMAP checks independently. Before starting the publishing runtime, Linux native file checks verify the two parents of the PR merge tree, the working tree, the installed CI workflow and the registered required checks. When those match, the required `Check` for the same merge commit selects and runs Python unit tests, browser regressions, visualization suites and template layer manifest checks. The other registered file-check operations continue in their normal paths. Pushes, manual file checks, local runs, macOS verification and PRs whose provenance cannot be confirmed run selected tests through their original entry points.
 

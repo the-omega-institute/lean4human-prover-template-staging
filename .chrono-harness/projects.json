@@ -53,8 +53,8 @@
             "-Zchecksum-hash-algorithm=sha256"
           ],
           "output_contract": {
-            "version": "0.2026.11.29.f823b28",
-            "commit": "f823b28ad5034dfc7cd88674241558cf543682e0"
+            "version": "0.2026.12.13.c2ee748",
+            "commit": "c2ee7483d80a0141c54b29955b53c1b4f8774bf6"
           }
         },
         "publication_prepare": {
@@ -83,8 +83,8 @@
             "-Zchecksum-hash-algorithm=sha256"
           ],
           "output_contract": {
-            "version": "0.2026.11.29.f823b28",
-            "commit": "f823b28ad5034dfc7cd88674241558cf543682e0"
+            "version": "0.2026.12.13.c2ee748",
+            "commit": "c2ee7483d80a0141c54b29955b53c1b4f8774bf6"
           }
         }
       }
@@ -130,20 +130,16 @@
           "operation": "exercise.filemap-inventory",
           "tool": "sh",
           "argv": [
-            ".chrono-harness/verification/proof-runtime.sh",
-            "filemap-inventory",
             "-ec",
-            "verus --no-cheating --no-external-by-default --compile --edition=2021 -o .chrono-harness/state/filemap-proofs/filemap-inventory .chrono-harness/verification/filemap_inventory.rs && .chrono-harness/state/filemap-proofs/filemap-inventory"
+            ". ./.chrono-harness/verification/proof-runtime.sh\nrun_proof filemap-inventory 'verus --no-cheating --no-external-by-default --compile --edition=2021 -o .chrono-harness/state/filemap-proofs/filemap-inventory .chrono-harness/verification/filemap_inventory.rs && .chrono-harness/state/filemap-proofs/filemap-inventory'"
           ]
         },
         "publication_check": {
           "operation": "verify.publication-projection",
           "tool": "sh",
           "argv": [
-            ".chrono-harness/verification/proof-runtime.sh",
-            "harness-projections",
             "-ec",
-            "stage=$(mktemp -d \".chrono-harness/state/template-proof/publication.XXXXXXXX\")\ntrap 'rm -rf -- \"$stage\"' EXIT\ntrap 'exit 1' HUP INT TERM\nverus --no-cheating --no-external-by-default --compile --edition=2021 -o \"$stage/check\" .chrono-harness/verification/publication_boundary.rs\n\"$stage/check\""
+            ". ./.chrono-harness/verification/proof-runtime.sh\nrun_proof harness-projections 'stage=$(mktemp -d \".chrono-harness/state/template-proof/publication.XXXXXXXX\")\ncleanup() { rm -rf -- \"$stage\"; }\ntrap cleanup EXIT\ntrap \"exit 1\" HUP INT TERM\nverus --no-cheating --no-external-by-default --compile --edition=2021 -o \"$stage/check\" .chrono-harness/verification/publication_boundary.rs\n\"$stage/check\"'"
           ]
         }
       }
@@ -160,10 +156,8 @@
           "operation": "prepare.paper-policy-runtime",
           "tool": "sh",
           "argv": [
-            ".chrono-harness/verification/proof-runtime.sh",
-            "harness-projections",
-            "-c",
-            ":"
+            "-ec",
+            ". ./.chrono-harness/verification/proof-runtime.sh\nrun_proof harness-projections ':'"
           ]
         },
         "verify": {
@@ -184,8 +178,8 @@
             "-Zchecksum-hash-algorithm=sha256"
           ],
           "output_contract": {
-            "version": "0.2026.11.29.f823b28",
-            "commit": "f823b28ad5034dfc7cd88674241558cf543682e0"
+            "version": "0.2026.12.13.c2ee748",
+            "commit": "c2ee7483d80a0141c54b29955b53c1b4f8774bf6"
           }
         }
       }
@@ -214,18 +208,16 @@
             "-Zchecksum-hash-algorithm=sha256"
           ],
           "output_contract": {
-            "version": "0.2026.11.29.f823b28",
-            "commit": "f823b28ad5034dfc7cd88674241558cf543682e0"
+            "version": "0.2026.12.13.c2ee748",
+            "commit": "c2ee7483d80a0141c54b29955b53c1b4f8774bf6"
           }
         },
         "workflow_guards": {
           "operation": "verify.paper-workflow-guards",
           "tool": "sh",
           "argv": [
-            ".chrono-harness/verification/proof-runtime.sh",
-            "harness-projections",
             "-ec",
-            "stage=$(mktemp -d)\ntrap 'rm -rf -- \"$stage\"' EXIT\n\"${TBOOK_PYTHON:-.venv/bin/python}\" -m venv \"$stage\"\n\"$stage/bin/python\" -m pip --isolated install --disable-pip-version-check --only-binary=:all: --require-hashes -r lean/engineering/workflow-requirements.txt\n\"$stage/bin/python\" -B lean/engineering/paper_workflows.py"
+            ". ./.chrono-harness/verification/proof-runtime.sh\nrun_proof harness-projections 'stage=$(mktemp -d)\ncleanup() { rm -rf -- \"$stage\"; }\ntrap cleanup EXIT\n\"${TBOOK_PYTHON:-.venv/bin/python}\" -m venv \"$stage\"\n\"$stage/bin/python\" -m pip --isolated install --disable-pip-version-check --only-binary=:all: --require-hashes -r lean/engineering/workflow-requirements.txt\n\"$stage/bin/python\" -B lean/engineering/paper_workflows.py'"
           ]
         }
       }

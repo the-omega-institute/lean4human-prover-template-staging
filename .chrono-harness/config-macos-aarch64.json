@@ -1,11 +1,9 @@
 {
-  "schema_version": 4,
+  "schema_version": 5,
   "status": "active",
   "enforcement": "enabled",
   "runner": {
-    "path": ".chrono-harness/bin/chrono-harness",
-    "version": "0.1.41",
-    "sha256": "5110fb06bb17dd91c4334e02052e7fa76a3afa231d534cffc39cd34ef8856502"
+    "path": ".chrono-harness/bin/chrono-harness"
   },
   "registries": {
     "judges": ".chrono-harness/judges-macos-aarch64.json",
@@ -94,364 +92,286 @@
       {
         "id": "installed-registration",
         "location": ".chrono-harness/bin/chrono-judge-registration",
-        "presence": "present",
-        "sha256": "b9cb1cecadbeadf7dca623e61d3488ae554a5fe24d26b71982a899f4faa2eb18"
+        "presence": "present"
       },
       {
         "id": "installed-filemap",
         "location": ".chrono-harness/bin/chrono-judge-filemap",
-        "presence": "present",
-        "sha256": "7cadda0278d6feab893718316995d836d6cd716c3c8346fbd95eb79e914b0e12"
+        "presence": "present"
       },
       {
         "id": "installed-projects",
         "location": ".chrono-harness/bin/chrono-judge-projects",
-        "presence": "present",
-        "sha256": "6c647b1aedef3239eecdd8fe9a50137e34d0ee29ebac91d57420862f53ac0afa"
+        "presence": "present"
       },
       {
         "id": "installed-routes",
         "location": ".chrono-harness/bin/chrono-judge-routes",
-        "presence": "present",
-        "sha256": "65a42fbef293ca1b600a5a07e036826bb465efa72b6d051ce33a3bda8d498be6"
+        "presence": "present"
       },
       {
         "id": "installed-cost",
         "location": ".chrono-harness/bin/chrono-judge-cost",
-        "presence": "present",
-        "sha256": "d3d32451b1241b1fdc2f8ff22f79988f3920e7de0f3918acdf7d0e0770912309"
+        "presence": "present"
       },
       {
         "id": "installed-mixed",
         "location": ".chrono-harness/bin/chrono-judge-mixed",
-        "presence": "present",
-        "sha256": "e633be8b6aa15f7750ddaa99d12499617cb887729a6012cfb61fe2c44cb986e9"
+        "presence": "present"
       },
       {
         "id": "installed-workflow",
         "location": ".chrono-harness/bin/chrono-judge-workflow",
-        "presence": "present",
-        "sha256": "232ab7d7d910d9bc9fd1d2c0b16a4d7a3796f6f117e4a90cf6d91b85030bf20b"
+        "presence": "present"
       },
       {
         "id": "installed-inputs",
         "location": ".chrono-harness/bin/chrono-inputs",
-        "presence": "present",
-        "sha256": "4082c807b04de957e410b31bd87d166c0e9317ac5b408363e75f60019e993f1a"
+        "presence": "present"
       },
       {
         "id": "installed-harness",
         "location": ".chrono-harness/bin/chrono-harness",
-        "presence": "present",
-        "sha256": "5110fb06bb17dd91c4334e02052e7fa76a3afa231d534cffc39cd34ef8856502"
+        "presence": "present"
       },
       {
         "id": "installed-worktree",
         "location": ".chrono-harness/bin/chrono-worktree",
-        "presence": "present",
-        "sha256": "c1f63f707ec2dda9761663ef3199b6780b9ff11d776c5c7de536aed9f149fdab"
+        "presence": "present"
       },
       {
         "id": "installed-ci",
         "location": ".chrono-harness/bin/chrono-ci",
-        "presence": "present",
-        "sha256": "93030fd41f0e0538bb072669447c7eba86d23e3f556eaaa17219734eb7e3fe4f"
+        "presence": "present"
       },
       {
         "id": "installed-judge-ci",
         "location": ".chrono-harness/bin/chrono-judge-ci",
-        "presence": "present",
-        "sha256": "b140887092c92645752c23ccd7291020d7d6909616ff532808f025f8e80ce912"
+        "presence": "present"
       },
       {
         "id": "verus",
         "location": "verus",
         "presence": "present",
-        "sha256": "476d43a88c85374e1993478baee3a8fa084f5f7d48ebdc84b7e4df4bf8cc4dd6",
         "relative_to_tool": "verus"
       },
       {
         "id": "verus-backend",
         "location": "rust_verify",
         "presence": "present",
-        "sha256": "caa93ee60273cefbd9fe5315c434633bd0a08e8718865cf8581cf12004315043",
         "relative_to_tool": "verus"
       },
       {
         "id": "verus-solver",
         "location": "z3",
         "presence": "present",
-        "sha256": "edae32f9e37ea4b5bb35310d72f0e352d0dc07626cac4e9e30bc1ea9a5bc8efb",
         "relative_to_tool": "verus"
       },
       {
         "id": "verus-vstd-proof",
         "location": "vstd.vir",
         "presence": "present",
-        "sha256": "d4745b1eb43d8edc1a4578ecf9ca8095638e1c1f808a4e4d7d9e71cbf4fa13c9",
         "relative_to_tool": "verus"
       },
       {
         "id": "verus-vstd-rlib",
         "location": "libvstd.rlib",
         "presence": "present",
-        "sha256": "b6ea0f59dcc63797d4204a31b013d3eed0a98f744d5e8daddac272f3ec4d27f6",
         "relative_to_tool": "verus"
       },
       {
         "id": "verus-builtin-rlib",
         "location": "libverus_builtin.rlib",
         "presence": "present",
-        "sha256": "ef0264c1915fe0e491cb2f7083cc2380110c1b13bb2ba751f95993a0724a4b55",
         "relative_to_tool": "verus"
       },
       {
         "id": "verus-builtin-macros",
         "location": "libverus_builtin_macros.dylib",
         "presence": "present",
-        "sha256": "43660273f1008908e63548c12e4c12a3f5443d9b6aada89e769744994c867a9a",
         "relative_to_tool": "verus"
       },
       {
         "id": "verus-state-machine-macros",
         "location": "libverus_state_machines_macros.dylib",
         "presence": "present",
-        "sha256": "57bb589ed5495ed76898fa3f46487a614dc18c4436d1da9231d2bfea835cb98e",
         "relative_to_tool": "verus"
       },
       {
-        "id": "rust-libaddr2line-e677dca3e2f8f084",
+        "id": "rust-libaddr2line-e28209b8a8ba3cfb",
         "presence": "present",
-        "location": "lib/rustlib/aarch64-apple-darwin/lib/libaddr2line-e677dca3e2f8f084.rlib",
+        "location": "lib/rustlib/aarch64-apple-darwin/lib/libaddr2line-e28209b8a8ba3cfb.rlib",
         "relative_to_sysroot": {
           "tool": "verus",
-          "toolchain": "1.100.0-aarch64-apple-darwin",
           "target": "aarch64-apple-darwin"
-        },
-        "length": 27520,
-        "sha256": "4e5bc2220593f24fb5b961aee2b556916a3ff1fc2df290e8293870627628f62f"
+        }
       },
       {
-        "id": "rust-libadler2-8cf0f3f2f1ca45ef",
+        "id": "rust-libadler2-575b9285f485d3d9",
         "presence": "present",
-        "location": "lib/rustlib/aarch64-apple-darwin/lib/libadler2-8cf0f3f2f1ca45ef.rlib",
+        "location": "lib/rustlib/aarch64-apple-darwin/lib/libadler2-575b9285f485d3d9.rlib",
         "relative_to_sysroot": {
           "tool": "verus",
-          "toolchain": "1.100.0-aarch64-apple-darwin",
           "target": "aarch64-apple-darwin"
-        },
-        "length": 9320,
-        "sha256": "1c38816706ef27a31ce672006b1a576832b93068a92f0c6b5705480d804887f8"
+        }
       },
       {
-        "id": "rust-liballoc-c96559a71b457e0d",
+        "id": "rust-liballoc-bc8ce9c1c0b83126",
         "presence": "present",
-        "location": "lib/rustlib/aarch64-apple-darwin/lib/liballoc-c96559a71b457e0d.rlib",
+        "location": "lib/rustlib/aarch64-apple-darwin/lib/liballoc-bc8ce9c1c0b83126.rlib",
         "relative_to_sysroot": {
           "tool": "verus",
-          "toolchain": "1.100.0-aarch64-apple-darwin",
           "target": "aarch64-apple-darwin"
-        },
-        "length": 786872,
-        "sha256": "88b4fe8ee6f050ecd5cdc5b372ecdca4c8f8ac628ae534e8b1c83d9c75efe12c"
+        }
       },
       {
-        "id": "rust-libcfg_if-4edb5643e19b9d8c",
+        "id": "rust-libcfg_if-f1c677317d5b2456",
         "presence": "present",
-        "location": "lib/rustlib/aarch64-apple-darwin/lib/libcfg_if-4edb5643e19b9d8c.rlib",
+        "location": "lib/rustlib/aarch64-apple-darwin/lib/libcfg_if-f1c677317d5b2456.rlib",
         "relative_to_sysroot": {
           "tool": "verus",
-          "toolchain": "1.100.0-aarch64-apple-darwin",
           "target": "aarch64-apple-darwin"
-        },
-        "length": 5168,
-        "sha256": "1e6c8fb47fdb5ac80d27eb441dbec624c68847f5d6d0704b661ae2d50add6362"
+        }
       },
       {
-        "id": "rust-libcompiler_builtins-509456429c759ecd",
+        "id": "rust-libcompiler_builtins-7d3c5a9ad01e4f35",
         "presence": "present",
-        "location": "lib/rustlib/aarch64-apple-darwin/lib/libcompiler_builtins-509456429c759ecd.rlib",
+        "location": "lib/rustlib/aarch64-apple-darwin/lib/libcompiler_builtins-7d3c5a9ad01e4f35.rlib",
         "relative_to_sysroot": {
           "tool": "verus",
-          "toolchain": "1.100.0-aarch64-apple-darwin",
           "target": "aarch64-apple-darwin"
-        },
-        "length": 3917184,
-        "sha256": "3d02d6dca576c354067559b6765f7dcef46fd67f7aec55bb41f83ba7ed98f208"
+        }
       },
       {
-        "id": "rust-libcore-a6ee5e65cbfb3a82",
+        "id": "rust-libcore-81b60a446afee569",
         "presence": "present",
-        "location": "lib/rustlib/aarch64-apple-darwin/lib/libcore-a6ee5e65cbfb3a82.rlib",
+        "location": "lib/rustlib/aarch64-apple-darwin/lib/libcore-81b60a446afee569.rlib",
         "relative_to_sysroot": {
           "tool": "verus",
-          "toolchain": "1.100.0-aarch64-apple-darwin",
           "target": "aarch64-apple-darwin"
-        },
-        "length": 2557696,
-        "sha256": "d951514ea78a03aca3bb1aebe77337bb8a537822463185c74132b5bf0976a4cf"
+        }
       },
       {
-        "id": "rust-libgimli-d2a4493530cdeb33",
+        "id": "rust-libgimli-70915ec665de4210",
         "presence": "present",
-        "location": "lib/rustlib/aarch64-apple-darwin/lib/libgimli-d2a4493530cdeb33.rlib",
+        "location": "lib/rustlib/aarch64-apple-darwin/lib/libgimli-70915ec665de4210.rlib",
         "relative_to_sysroot": {
           "tool": "verus",
-          "toolchain": "1.100.0-aarch64-apple-darwin",
           "target": "aarch64-apple-darwin"
-        },
-        "length": 883576,
-        "sha256": "66f5ec8ecbc7b1c95a7d3f3621582f991de737883dab88a5bac908efca257663"
+        }
       },
       {
-        "id": "rust-libhashbrown-c5394667b213f2c8",
+        "id": "rust-libhashbrown-21ac44d49e472a93",
         "presence": "present",
-        "location": "lib/rustlib/aarch64-apple-darwin/lib/libhashbrown-c5394667b213f2c8.rlib",
+        "location": "lib/rustlib/aarch64-apple-darwin/lib/libhashbrown-21ac44d49e472a93.rlib",
         "relative_to_sysroot": {
           "tool": "verus",
-          "toolchain": "1.100.0-aarch64-apple-darwin",
           "target": "aarch64-apple-darwin"
-        },
-        "length": 40112,
-        "sha256": "9c5e6db8059cf73f5eee66a5726899695b96129e0c8cfc1e19c8dbbd58b6696a"
+        }
       },
       {
-        "id": "rust-liblibc-9f0ce7408ee0ef11",
+        "id": "rust-liblibc-60a524a13f0a3ace",
         "presence": "present",
-        "location": "lib/rustlib/aarch64-apple-darwin/lib/liblibc-9f0ce7408ee0ef11.rlib",
+        "location": "lib/rustlib/aarch64-apple-darwin/lib/liblibc-60a524a13f0a3ace.rlib",
         "relative_to_sysroot": {
           "tool": "verus",
-          "toolchain": "1.100.0-aarch64-apple-darwin",
           "target": "aarch64-apple-darwin"
-        },
-        "length": 17728,
-        "sha256": "49bb9cec2d650bd774d54abcf8b6aa67c1d17612d1df72589fb289924a4d7ed9"
+        }
       },
       {
-        "id": "rust-libmemchr-a407e6519bcf1bbb",
+        "id": "rust-libmemchr-925849927dd568b0",
         "presence": "present",
-        "location": "lib/rustlib/aarch64-apple-darwin/lib/libmemchr-a407e6519bcf1bbb.rlib",
+        "location": "lib/rustlib/aarch64-apple-darwin/lib/libmemchr-925849927dd568b0.rlib",
         "relative_to_sysroot": {
           "tool": "verus",
-          "toolchain": "1.100.0-aarch64-apple-darwin",
           "target": "aarch64-apple-darwin"
-        },
-        "length": 196648,
-        "sha256": "bbfe73fde79ace2d41f9792cd8da79e4033bdf3489ab33a4694781a18bf764cc"
+        }
       },
       {
-        "id": "rust-libminiz_oxide-e3a27b24d948ffe9",
+        "id": "rust-libminiz_oxide-adb338f0713f5ea4",
         "presence": "present",
-        "location": "lib/rustlib/aarch64-apple-darwin/lib/libminiz_oxide-e3a27b24d948ffe9.rlib",
+        "location": "lib/rustlib/aarch64-apple-darwin/lib/libminiz_oxide-adb338f0713f5ea4.rlib",
         "relative_to_sysroot": {
           "tool": "verus",
-          "toolchain": "1.100.0-aarch64-apple-darwin",
           "target": "aarch64-apple-darwin"
-        },
-        "length": 98432,
-        "sha256": "3eb2fbc6f41a02bf1ae2ec84df305df7998d42937fd168b2d38506818758ed88"
+        }
       },
       {
-        "id": "rust-libobject-e3d0871761a622ea",
+        "id": "rust-libobject-f26ce6e2a0f5577b",
         "presence": "present",
-        "location": "lib/rustlib/aarch64-apple-darwin/lib/libobject-e3d0871761a622ea.rlib",
+        "location": "lib/rustlib/aarch64-apple-darwin/lib/libobject-f26ce6e2a0f5577b.rlib",
         "relative_to_sysroot": {
           "tool": "verus",
-          "toolchain": "1.100.0-aarch64-apple-darwin",
           "target": "aarch64-apple-darwin"
-        },
-        "length": 272640,
-        "sha256": "783794d7dec6bef2d3bbde28d0f2b6871b2ba491d2b7cb8a691d06633fd2e718"
+        }
       },
       {
-        "id": "rust-libpanic_unwind-446528f4dd58176f",
+        "id": "rust-libpanic_unwind-e983150536004514",
         "presence": "present",
-        "location": "lib/rustlib/aarch64-apple-darwin/lib/libpanic_unwind-446528f4dd58176f.rlib",
+        "location": "lib/rustlib/aarch64-apple-darwin/lib/libpanic_unwind-e983150536004514.rlib",
         "relative_to_sysroot": {
           "tool": "verus",
-          "toolchain": "1.100.0-aarch64-apple-darwin",
           "target": "aarch64-apple-darwin"
-        },
-        "length": 30232,
-        "sha256": "de8854a912ac3d2e5ed864b63df26126b97c342e3d40788eea6123202bb57652"
+        }
       },
       {
-        "id": "rust-librustc_demangle-ce6a87af66ec6ebd",
+        "id": "rust-librustc_demangle-e0f543d666da7f25",
         "presence": "present",
-        "location": "lib/rustlib/aarch64-apple-darwin/lib/librustc_demangle-ce6a87af66ec6ebd.rlib",
+        "location": "lib/rustlib/aarch64-apple-darwin/lib/librustc_demangle-e0f543d666da7f25.rlib",
         "relative_to_sysroot": {
           "tool": "verus",
-          "toolchain": "1.100.0-aarch64-apple-darwin",
           "target": "aarch64-apple-darwin"
-        },
-        "length": 218896,
-        "sha256": "96b183c4655878159c48d5b6eb8034446ddf37b55c4dc7ed898f572308ddf398"
+        }
       },
       {
-        "id": "rust-librustc_std_workspace_alloc-a8c6c701828a2c18",
+        "id": "rust-librustc_std_workspace_alloc-3ddfc72648a7b0ec",
         "presence": "present",
-        "location": "lib/rustlib/aarch64-apple-darwin/lib/librustc_std_workspace_alloc-a8c6c701828a2c18.rlib",
+        "location": "lib/rustlib/aarch64-apple-darwin/lib/librustc_std_workspace_alloc-3ddfc72648a7b0ec.rlib",
         "relative_to_sysroot": {
           "tool": "verus",
-          "toolchain": "1.100.0-aarch64-apple-darwin",
           "target": "aarch64-apple-darwin"
-        },
-        "length": 5360,
-        "sha256": "97c93b1c07c91cb70793f540eaff8b6729830a7b5dc69c7af11d14108ba1ff4c"
+        }
       },
       {
-        "id": "rust-librustc_std_workspace_core-1d05f239abeb164b",
+        "id": "rust-librustc_std_workspace_core-4b0714c56eea4fd9",
         "presence": "present",
-        "location": "lib/rustlib/aarch64-apple-darwin/lib/librustc_std_workspace_core-1d05f239abeb164b.rlib",
+        "location": "lib/rustlib/aarch64-apple-darwin/lib/librustc_std_workspace_core-4b0714c56eea4fd9.rlib",
         "relative_to_sysroot": {
           "tool": "verus",
-          "toolchain": "1.100.0-aarch64-apple-darwin",
           "target": "aarch64-apple-darwin"
-        },
-        "length": 5360,
-        "sha256": "496d6061b9fc38075c1a037ad267a173d73207ede6dff642e2933af46539333a"
+        }
       },
       {
-        "id": "rust-libstd-5b7294fd1957169d",
+        "id": "rust-libstd-3bb7ccccee13ac74",
         "presence": "present",
-        "location": "lib/rustlib/aarch64-apple-darwin/lib/libstd-5b7294fd1957169d.rlib",
+        "location": "lib/rustlib/aarch64-apple-darwin/lib/libstd-3bb7ccccee13ac74.rlib",
         "relative_to_sysroot": {
           "tool": "verus",
-          "toolchain": "1.100.0-aarch64-apple-darwin",
           "target": "aarch64-apple-darwin"
-        },
-        "length": 9819936,
-        "sha256": "85ac9bafa080a400d725d7fe491de9d60c12f4270ff2e11d5f619fe8247c58a3"
+        }
       },
       {
-        "id": "rust-libstd_detect-09542c0c94860075",
+        "id": "rust-libstd_detect-56e1ebc84b6b91be",
         "presence": "present",
-        "location": "lib/rustlib/aarch64-apple-darwin/lib/libstd_detect-09542c0c94860075.rlib",
+        "location": "lib/rustlib/aarch64-apple-darwin/lib/libstd_detect-56e1ebc84b6b91be.rlib",
         "relative_to_sysroot": {
           "tool": "verus",
-          "toolchain": "1.100.0-aarch64-apple-darwin",
           "target": "aarch64-apple-darwin"
-        },
-        "length": 74432,
-        "sha256": "d652244fa11a6fec87452224eaf66ccaf9be1822f49afd325a02731652606b4b"
+        }
       },
       {
-        "id": "rust-libunwind-da52949f5823d29e",
+        "id": "rust-libunwind-4408af4fe84af0f4",
         "presence": "present",
-        "location": "lib/rustlib/aarch64-apple-darwin/lib/libunwind-da52949f5823d29e.rlib",
+        "location": "lib/rustlib/aarch64-apple-darwin/lib/libunwind-4408af4fe84af0f4.rlib",
         "relative_to_sysroot": {
           "tool": "verus",
-          "toolchain": "1.100.0-aarch64-apple-darwin",
           "target": "aarch64-apple-darwin"
-        },
-        "length": 5192,
-        "sha256": "1addb22f36c4ed1e8cf1c1cf5fd1f1ed65cbc12c1a15f7e2ec339889f48b86c2"
+        }
       },
       {
         "id": "sdk-usr-lib-libsystem-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/libSystem.tbd",
         "presence": "present",
-        "sha256": "4f96f1402e1950b1764ac6accd0d2b9c1ca197b7783caae5e838fd0a4b474028",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -472,7 +392,6 @@
         "id": "sdk-usr-lib-libc-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/libc.tbd",
         "presence": "present",
-        "sha256": "4f96f1402e1950b1764ac6accd0d2b9c1ca197b7783caae5e838fd0a4b474028",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -497,7 +416,6 @@
         "id": "sdk-usr-lib-libm-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/libm.tbd",
         "presence": "present",
-        "sha256": "4f96f1402e1950b1764ac6accd0d2b9c1ca197b7783caae5e838fd0a4b474028",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -522,7 +440,6 @@
         "id": "sdk-usr-lib-system-libcache-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libcache.tbd",
         "presence": "present",
-        "sha256": "6fd3be29067a32b455451700d0a839bdbf314d5fb0042d92f58bf23c2fb62db9",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -539,7 +456,6 @@
         "id": "sdk-usr-lib-system-libcommoncrypto-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libcommonCrypto.tbd",
         "presence": "present",
-        "sha256": "32c8cd94ac6e2334e860aee268c3ca56abe29b19045b752c6d070a3419f29a83",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -556,7 +472,6 @@
         "id": "sdk-usr-lib-system-libcompiler-rt-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libcompiler_rt.tbd",
         "presence": "present",
-        "sha256": "eaa03d5cac40dc650439f6a1aba8b8a56a7751fe579c107ec5ded1475e0d722e",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -573,7 +488,6 @@
         "id": "sdk-usr-lib-system-libcopyfile-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libcopyfile.tbd",
         "presence": "present",
-        "sha256": "a10ac3f629d80666b507e4592d5c34cd26e8f9763266b4304ebc1d085fb46578",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -590,7 +504,6 @@
         "id": "sdk-usr-lib-system-libcorecrypto-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libcorecrypto.tbd",
         "presence": "present",
-        "sha256": "794d6f09517a42431a64ed429f5b7ddf8cc3ec87a998fda9d46eece606102d76",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -607,7 +520,6 @@
         "id": "sdk-usr-lib-system-libdispatch-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libdispatch.tbd",
         "presence": "present",
-        "sha256": "a24e76121eb9948b6f6b68d19d68381b80eefed84a9e1b4a81478fb457820a50",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -624,7 +536,6 @@
         "id": "sdk-usr-lib-system-libdyld-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libdyld.tbd",
         "presence": "present",
-        "sha256": "9b31801ca13227f701fcf270bc3ccb4b26940c606842fba3bee58eb511968dfa",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -641,7 +552,6 @@
         "id": "sdk-usr-lib-system-libkeymgr-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libkeymgr.tbd",
         "presence": "present",
-        "sha256": "14592bc77a4302c68d6a7d52513b0dbdd483c82578fa20d1a0077a167b54d2d4",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -658,7 +568,6 @@
         "id": "sdk-usr-lib-system-libmacho-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libmacho.tbd",
         "presence": "present",
-        "sha256": "54c404de703d6924a7528162a59290cef5edc6e49e087485fa8775e2a568a0dc",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -675,7 +584,6 @@
         "id": "sdk-usr-lib-system-libquarantine-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libquarantine.tbd",
         "presence": "present",
-        "sha256": "f21cd3a82618e1a8959a1bf7e3f6cc1961e5e6cd36de920ab3987b3e005c9191",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -692,7 +600,6 @@
         "id": "sdk-usr-lib-system-libremovefile-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libremovefile.tbd",
         "presence": "present",
-        "sha256": "71ed7da70aea6f69bfa24b2ac5bb1804628c817d53e33cad52cb94a089f762ef",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -709,7 +616,6 @@
         "id": "sdk-usr-lib-system-libsystem-asl-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libsystem_asl.tbd",
         "presence": "present",
-        "sha256": "b014fa905ccac655bf6513a1f0ca4e67a2c536446f1c5fc85bf0333ab41fa945",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -726,7 +632,6 @@
         "id": "sdk-usr-lib-system-libsystem-blocks-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libsystem_blocks.tbd",
         "presence": "present",
-        "sha256": "b9d26f7a24fca9b68506a84b683d970b56008ce76b54c7af370d4fd34dcc872d",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -743,7 +648,6 @@
         "id": "sdk-usr-lib-system-libsystem-c-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libsystem_c.tbd",
         "presence": "present",
-        "sha256": "36ef9c7239b90f1de6ab753e64ed34459f7deab0cb0bebe70a12f93f953e2d07",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -760,7 +664,6 @@
         "id": "sdk-usr-lib-system-libsystem-collections-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libsystem_collections.tbd",
         "presence": "present",
-        "sha256": "6e7bb87993f47308c7da1b0ec41e38c1b42fe7550d8f13dd2eae0ed662faae0f",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -777,7 +680,6 @@
         "id": "sdk-usr-lib-system-libsystem-configuration-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libsystem_configuration.tbd",
         "presence": "present",
-        "sha256": "144a74427759bfd8bf4b9869a798f638bf8d07f6560ec31ce09aab5bb77474b1",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -794,7 +696,6 @@
         "id": "sdk-usr-lib-system-libsystem-containermanager-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libsystem_containermanager.tbd",
         "presence": "present",
-        "sha256": "2007254f25420eee384c1c33c1b994ce9b81f83405dedfa4c24cd4c5eee910dc",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -811,7 +712,6 @@
         "id": "sdk-usr-lib-system-libsystem-coreservices-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libsystem_coreservices.tbd",
         "presence": "present",
-        "sha256": "4708fc903f9bd899669b3ef7a81418358f58ae744562577b9c0faf9131fe1164",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -828,7 +728,6 @@
         "id": "sdk-usr-lib-system-libsystem-darwin-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libsystem_darwin.tbd",
         "presence": "present",
-        "sha256": "fd0f1152ccec85e6c7929717c5932bb728154267b0e7facaf3ac5e38e62a9e16",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -845,7 +744,6 @@
         "id": "sdk-usr-lib-system-libsystem-darwindirectory-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libsystem_darwindirectory.tbd",
         "presence": "present",
-        "sha256": "9e68e669dfa8921c6421b1fbf714f76b7e2372febda5bdf2da642a365e39d8ce",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -862,7 +760,6 @@
         "id": "sdk-usr-lib-system-libsystem-dnssd-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libsystem_dnssd.tbd",
         "presence": "present",
-        "sha256": "54724a7f88e01829a2563cb5fd9bb172f91c6e4d29423f2da9e69ea0c9460e13",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -879,7 +776,6 @@
         "id": "sdk-usr-lib-system-libsystem-eligibility-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libsystem_eligibility.tbd",
         "presence": "present",
-        "sha256": "51c712109f0cd3d3ef0f8d52e64d6e79755bed900e06df4a536a156e0babfca5",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -896,7 +792,6 @@
         "id": "sdk-usr-lib-system-libsystem-featureflags-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libsystem_featureflags.tbd",
         "presence": "present",
-        "sha256": "b9f13bc542d3d7ee8830e29c7f144fcfec4b7d5b6050aae0eccb91071f46bf46",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -913,7 +808,6 @@
         "id": "sdk-usr-lib-system-libsystem-info-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libsystem_info.tbd",
         "presence": "present",
-        "sha256": "9ba6e1d7adbd75e5583a8fa34fdc3a1ef769f1eeddae5ef66f7831439a64a628",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -930,7 +824,6 @@
         "id": "sdk-usr-lib-system-libsystem-kernel-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libsystem_kernel.tbd",
         "presence": "present",
-        "sha256": "e43e612a310833b16da9d8a8eea02b62877ad5950288cbbd363d68e46940cf98",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -947,7 +840,6 @@
         "id": "sdk-usr-lib-system-libsystem-m-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libsystem_m.tbd",
         "presence": "present",
-        "sha256": "85996e30b7fc14da5dbe78cc0fc2027c7e02a907189a643a0095bbff1e2804a1",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -964,7 +856,6 @@
         "id": "sdk-usr-lib-system-libsystem-malloc-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libsystem_malloc.tbd",
         "presence": "present",
-        "sha256": "abe4817ff82f1c06bd88e721cd20b0714e17ad2e9a2210378d211c17adb4306d",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -981,7 +872,6 @@
         "id": "sdk-usr-lib-system-libsystem-networkextension-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libsystem_networkextension.tbd",
         "presence": "present",
-        "sha256": "70c76b413b6409fe6954f3bcab802f2fa851a2407b745c738effd30b14e244b3",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -998,7 +888,6 @@
         "id": "sdk-usr-lib-system-libsystem-notify-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libsystem_notify.tbd",
         "presence": "present",
-        "sha256": "e26ba5e81cf3a97461dafc07f913c3e96044f90062e574ffea73e0872b2013d8",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -1015,7 +904,6 @@
         "id": "sdk-usr-lib-system-libsystem-platform-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libsystem_platform.tbd",
         "presence": "present",
-        "sha256": "e607e3cda6b3c1b5e1f2d77b6848db64c650a52c8191aa69a692c4d7a7e8aea2",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -1032,7 +920,6 @@
         "id": "sdk-usr-lib-system-libsystem-pthread-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libsystem_pthread.tbd",
         "presence": "present",
-        "sha256": "76fa53316fc510ec8b24f4a10b57b475c0fa36549b905eb4bfbd4f8d849b3c6d",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -1049,7 +936,6 @@
         "id": "sdk-usr-lib-system-libsystem-sandbox-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libsystem_sandbox.tbd",
         "presence": "present",
-        "sha256": "1ca27451c293486c04e529a26b832492caeffcf2d738c5b12001ef6fa1cc7c68",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -1066,7 +952,6 @@
         "id": "sdk-usr-lib-system-libsystem-sanitizers-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libsystem_sanitizers.tbd",
         "presence": "present",
-        "sha256": "e0ad25f94464b1bf5d92ba432f6ec7abda2efe0489c9bb3601ce99c5bf92fcc8",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -1083,7 +968,6 @@
         "id": "sdk-usr-lib-system-libsystem-secinit-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libsystem_secinit.tbd",
         "presence": "present",
-        "sha256": "a8109884c7a0d2305871b4f615d18b9cc99d9285512105ced62f853728cc2e7c",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -1100,7 +984,6 @@
         "id": "sdk-usr-lib-system-libsystem-symptoms-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libsystem_symptoms.tbd",
         "presence": "present",
-        "sha256": "662d20211b39a76900e5a2b8a93342a8bae879e09095b0d63d5e6737a6c4b681",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -1117,7 +1000,6 @@
         "id": "sdk-usr-lib-system-libsystem-trace-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libsystem_trace.tbd",
         "presence": "present",
-        "sha256": "e7bce626f0ee8bb95904bab2a90f073e901653726ad0bb2eab4a78ae94419f90",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -1134,7 +1016,6 @@
         "id": "sdk-usr-lib-system-libunwind-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libunwind.tbd",
         "presence": "present",
-        "sha256": "c503660b11078801c40ef7d17ebf17e9fccf7818db4bac9da3c8e4d710f1fffb",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -1151,7 +1032,6 @@
         "id": "sdk-usr-lib-system-libxpc-tbd",
         "location": "MacOSX15.5.sdk/usr/lib/system/libxpc.tbd",
         "presence": "present",
-        "sha256": "45480c8def4d07dedac3e9fa0d04d49b3cd80f752f207f5496e37ba8ce58a478",
         "sdk_alias": {
           "platform": "macos-aarch64",
           "sdk_root": "MacOSX15.5.sdk",
@@ -1170,36 +1050,28 @@
         "presence": "present",
         "relative_to_sysroot": {
           "tool": "verus",
-          "toolchain": "1.100.0-aarch64-apple-darwin",
           "target": "aarch64-apple-darwin"
-        },
-        "length": 409960,
-        "sha256": "574f8ce13814c332aa5e63445f68ce7fee7c506f802d6135194731d2ae8370ad"
+        }
       },
       {
         "id": "rustc-driver",
-        "location": "lib/librustc_driver-da641ad591e58110.dylib",
+        "location": "lib/librustc_driver-97877d6cb8c2c408.dylib",
         "presence": "present",
         "relative_to_sysroot": {
           "tool": "verus",
-          "toolchain": "1.100.0-aarch64-apple-darwin",
           "target": "aarch64-apple-darwin"
-        },
-        "length": 89386824,
-        "sha256": "45866f392e8b9e585e98ed19d4471b60cc7a2dc2a835dd0ca6e8cc3450aff385"
+        }
       },
       {
         "id": "apple-clang",
         "location": "clang",
         "presence": "present",
-        "sha256": "4c458256bcdf913774de1bb4a37768244d3b41f32ad55afb2dfec3432f46f4fe",
         "xcrun_tool": true
       },
       {
         "id": "apple-ld",
         "location": "ld",
         "presence": "present",
-        "sha256": "648a8aac7f6f829a42305d24dddd7a3cfa48ee0bd9d4e7ec1ded5c51edea372b",
         "xcrun_tool": true
       },
       {
@@ -1208,23 +1080,18 @@
         "presence": "present",
         "relative_to_sysroot": {
           "tool": "verus",
-          "toolchain": "1.100.0-aarch64-apple-darwin",
           "target": "aarch64-apple-darwin"
-        },
-        "length": 143678400,
-        "sha256": "8fd04415517af8c9d124e72815cd56272156306788d13e1e20e50762028d8126"
+        }
       },
       {
         "id": "proof-python-runtime",
         "location": ".chrono-harness/verification/proof-python.py",
-        "presence": "present",
-        "sha256": "9412d0e01367916a83cde94c67211259e834f6d9f749785230d5c46592cbd071"
+        "presence": "present"
       },
       {
         "id": "installed-mise",
         "location": ".chrono-harness/bin/mise",
-        "presence": "present",
-        "sha256": "87b2bd5a1b88a612ee8856df23499404b115870b5a8a8e008763c7cd51c8d412"
+        "presence": "present"
       }
     ],
     "credential_environment": [
@@ -1472,25 +1339,25 @@
         "consumer": "test:harness-projections",
         "kind": "native-projection-link-inputs",
         "inputs": [
-          "input:rust-libaddr2line-e677dca3e2f8f084",
-          "input:rust-libadler2-8cf0f3f2f1ca45ef",
-          "input:rust-liballoc-c96559a71b457e0d",
-          "input:rust-libcfg_if-4edb5643e19b9d8c",
-          "input:rust-libcompiler_builtins-509456429c759ecd",
-          "input:rust-libcore-a6ee5e65cbfb3a82",
-          "input:rust-libgimli-d2a4493530cdeb33",
-          "input:rust-libhashbrown-c5394667b213f2c8",
-          "input:rust-liblibc-9f0ce7408ee0ef11",
-          "input:rust-libmemchr-a407e6519bcf1bbb",
-          "input:rust-libminiz_oxide-e3a27b24d948ffe9",
-          "input:rust-libobject-e3d0871761a622ea",
-          "input:rust-libpanic_unwind-446528f4dd58176f",
-          "input:rust-librustc_demangle-ce6a87af66ec6ebd",
-          "input:rust-librustc_std_workspace_alloc-a8c6c701828a2c18",
-          "input:rust-librustc_std_workspace_core-1d05f239abeb164b",
-          "input:rust-libstd-5b7294fd1957169d",
-          "input:rust-libstd_detect-09542c0c94860075",
-          "input:rust-libunwind-da52949f5823d29e",
+          "input:rust-libaddr2line-e28209b8a8ba3cfb",
+          "input:rust-libadler2-575b9285f485d3d9",
+          "input:rust-liballoc-bc8ce9c1c0b83126",
+          "input:rust-libcfg_if-f1c677317d5b2456",
+          "input:rust-libcompiler_builtins-7d3c5a9ad01e4f35",
+          "input:rust-libcore-81b60a446afee569",
+          "input:rust-libgimli-70915ec665de4210",
+          "input:rust-libhashbrown-21ac44d49e472a93",
+          "input:rust-liblibc-60a524a13f0a3ace",
+          "input:rust-libmemchr-925849927dd568b0",
+          "input:rust-libminiz_oxide-adb338f0713f5ea4",
+          "input:rust-libobject-f26ce6e2a0f5577b",
+          "input:rust-libpanic_unwind-e983150536004514",
+          "input:rust-librustc_demangle-e0f543d666da7f25",
+          "input:rust-librustc_std_workspace_alloc-3ddfc72648a7b0ec",
+          "input:rust-librustc_std_workspace_core-4b0714c56eea4fd9",
+          "input:rust-libstd-3bb7ccccee13ac74",
+          "input:rust-libstd_detect-56e1ebc84b6b91be",
+          "input:rust-libunwind-4408af4fe84af0f4",
           "input:rust-rustc",
           "input:rustc-driver",
           "input:apple-clang",
@@ -1546,25 +1413,25 @@
         "consumer": "test:filemap-inventory",
         "kind": "native-projection-link-inputs",
         "inputs": [
-          "input:rust-libaddr2line-e677dca3e2f8f084",
-          "input:rust-libadler2-8cf0f3f2f1ca45ef",
-          "input:rust-liballoc-c96559a71b457e0d",
-          "input:rust-libcfg_if-4edb5643e19b9d8c",
-          "input:rust-libcompiler_builtins-509456429c759ecd",
-          "input:rust-libcore-a6ee5e65cbfb3a82",
-          "input:rust-libgimli-d2a4493530cdeb33",
-          "input:rust-libhashbrown-c5394667b213f2c8",
-          "input:rust-liblibc-9f0ce7408ee0ef11",
-          "input:rust-libmemchr-a407e6519bcf1bbb",
-          "input:rust-libminiz_oxide-e3a27b24d948ffe9",
-          "input:rust-libobject-e3d0871761a622ea",
-          "input:rust-libpanic_unwind-446528f4dd58176f",
-          "input:rust-librustc_demangle-ce6a87af66ec6ebd",
-          "input:rust-librustc_std_workspace_alloc-a8c6c701828a2c18",
-          "input:rust-librustc_std_workspace_core-1d05f239abeb164b",
-          "input:rust-libstd-5b7294fd1957169d",
-          "input:rust-libstd_detect-09542c0c94860075",
-          "input:rust-libunwind-da52949f5823d29e",
+          "input:rust-libaddr2line-e28209b8a8ba3cfb",
+          "input:rust-libadler2-575b9285f485d3d9",
+          "input:rust-liballoc-bc8ce9c1c0b83126",
+          "input:rust-libcfg_if-f1c677317d5b2456",
+          "input:rust-libcompiler_builtins-7d3c5a9ad01e4f35",
+          "input:rust-libcore-81b60a446afee569",
+          "input:rust-libgimli-70915ec665de4210",
+          "input:rust-libhashbrown-21ac44d49e472a93",
+          "input:rust-liblibc-60a524a13f0a3ace",
+          "input:rust-libmemchr-925849927dd568b0",
+          "input:rust-libminiz_oxide-adb338f0713f5ea4",
+          "input:rust-libobject-f26ce6e2a0f5577b",
+          "input:rust-libpanic_unwind-e983150536004514",
+          "input:rust-librustc_demangle-e0f543d666da7f25",
+          "input:rust-librustc_std_workspace_alloc-3ddfc72648a7b0ec",
+          "input:rust-librustc_std_workspace_core-4b0714c56eea4fd9",
+          "input:rust-libstd-3bb7ccccee13ac74",
+          "input:rust-libstd_detect-56e1ebc84b6b91be",
+          "input:rust-libunwind-4408af4fe84af0f4",
           "input:rust-rustc",
           "input:rustc-driver",
           "input:apple-clang",
@@ -1670,25 +1537,25 @@
         "consumer": "test:paper-policy-tests",
         "kind": "native-projection-link-inputs",
         "inputs": [
-          "input:rust-libaddr2line-e677dca3e2f8f084",
-          "input:rust-libadler2-8cf0f3f2f1ca45ef",
-          "input:rust-liballoc-c96559a71b457e0d",
-          "input:rust-libcfg_if-4edb5643e19b9d8c",
-          "input:rust-libcompiler_builtins-509456429c759ecd",
-          "input:rust-libcore-a6ee5e65cbfb3a82",
-          "input:rust-libgimli-d2a4493530cdeb33",
-          "input:rust-libhashbrown-c5394667b213f2c8",
-          "input:rust-liblibc-9f0ce7408ee0ef11",
-          "input:rust-libmemchr-a407e6519bcf1bbb",
-          "input:rust-libminiz_oxide-e3a27b24d948ffe9",
-          "input:rust-libobject-e3d0871761a622ea",
-          "input:rust-libpanic_unwind-446528f4dd58176f",
-          "input:rust-librustc_demangle-ce6a87af66ec6ebd",
-          "input:rust-librustc_std_workspace_alloc-a8c6c701828a2c18",
-          "input:rust-librustc_std_workspace_core-1d05f239abeb164b",
-          "input:rust-libstd-5b7294fd1957169d",
-          "input:rust-libstd_detect-09542c0c94860075",
-          "input:rust-libunwind-da52949f5823d29e",
+          "input:rust-libaddr2line-e28209b8a8ba3cfb",
+          "input:rust-libadler2-575b9285f485d3d9",
+          "input:rust-liballoc-bc8ce9c1c0b83126",
+          "input:rust-libcfg_if-f1c677317d5b2456",
+          "input:rust-libcompiler_builtins-7d3c5a9ad01e4f35",
+          "input:rust-libcore-81b60a446afee569",
+          "input:rust-libgimli-70915ec665de4210",
+          "input:rust-libhashbrown-21ac44d49e472a93",
+          "input:rust-liblibc-60a524a13f0a3ace",
+          "input:rust-libmemchr-925849927dd568b0",
+          "input:rust-libminiz_oxide-adb338f0713f5ea4",
+          "input:rust-libobject-f26ce6e2a0f5577b",
+          "input:rust-libpanic_unwind-e983150536004514",
+          "input:rust-librustc_demangle-e0f543d666da7f25",
+          "input:rust-librustc_std_workspace_alloc-3ddfc72648a7b0ec",
+          "input:rust-librustc_std_workspace_core-4b0714c56eea4fd9",
+          "input:rust-libstd-3bb7ccccee13ac74",
+          "input:rust-libstd_detect-56e1ebc84b6b91be",
+          "input:rust-libunwind-4408af4fe84af0f4",
           "input:rust-rustc",
           "input:rustc-driver",
           "input:apple-clang",
@@ -2073,8 +1940,7 @@
       "resolution": "PATH-once",
       "version_argv": [
         "--version"
-      ],
-      "expected_version": null
+      ]
     },
     {
       "id": "chrono-judge-filemap",
@@ -2082,8 +1948,7 @@
       "resolution": "PATH-once",
       "version_argv": [
         "--version"
-      ],
-      "expected_version": "chrono-judge-filemap 0.1.18"
+      ]
     },
     {
       "id": "chrono-judge-registration",
@@ -2091,8 +1956,7 @@
       "resolution": "PATH-once",
       "version_argv": [
         "--version"
-      ],
-      "expected_version": "chrono-judge-registration 0.1.57"
+      ]
     },
     {
       "id": "chrono-judge-mixed",
@@ -2100,8 +1964,7 @@
       "resolution": "PATH-once",
       "version_argv": [
         "--version"
-      ],
-      "expected_version": "chrono-judge-mixed 0.1.11"
+      ]
     },
     {
       "id": "chrono-judge-projects",
@@ -2109,8 +1972,7 @@
       "resolution": "PATH-once",
       "version_argv": [
         "--version"
-      ],
-      "expected_version": "chrono-judge-projects 0.1.25"
+      ]
     },
     {
       "id": "chrono-judge-routes",
@@ -2118,8 +1980,7 @@
       "resolution": "PATH-once",
       "version_argv": [
         "--version"
-      ],
-      "expected_version": "chrono-judge-routes 0.1.14"
+      ]
     },
     {
       "id": "chrono-judge-ci",
@@ -2127,8 +1988,7 @@
       "resolution": "PATH-once",
       "version_argv": [
         "--version"
-      ],
-      "expected_version": "chrono-judge-ci 0.1.24"
+      ]
     },
     {
       "id": "chrono-harness",
@@ -2136,8 +1996,7 @@
       "resolution": "PATH-once",
       "version_argv": [
         "--version"
-      ],
-      "expected_version": "chrono-harness 0.1.41"
+      ]
     },
     {
       "id": "sh",
@@ -2145,8 +2004,7 @@
       "resolution": "PATH-once",
       "version_argv": [
         "--version"
-      ],
-      "expected_version": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin24)\nCopyright (C) 2007 Free Software Foundation, Inc."
+      ]
     },
     {
       "id": "chrono-worktree",
@@ -2154,8 +2012,7 @@
       "resolution": "PATH-once",
       "version_argv": [
         "--version"
-      ],
-      "expected_version": "chrono-worktree 0.1.28"
+      ]
     },
     {
       "id": "chrono-ci",
@@ -2163,8 +2020,7 @@
       "resolution": "PATH-once",
       "version_argv": [
         "--version"
-      ],
-      "expected_version": "chrono-ci 0.1.43"
+      ]
     },
     {
       "id": "verus",
@@ -2172,8 +2028,7 @@
       "resolution": "PATH-once",
       "version_argv": [
         "--version"
-      ],
-      "expected_version": "Verus\n  Version: 0.2026.11.29.f823b28\n  Profile: release\n  Platform: macos_aarch64\n  Toolchain: 1.100.0-aarch64-apple-darwin (overridden by environment variable RUSTUP_TOOLCHAIN)"
+      ]
     },
     {
       "id": "bash",
@@ -2181,8 +2036,7 @@
       "resolution": "PATH-once",
       "version_argv": [
         "--version"
-      ],
-      "expected_version": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin24)\nCopyright (C) 2007 Free Software Foundation, Inc."
+      ]
     },
     {
       "id": "chrono-judge-cost",
@@ -2190,8 +2044,7 @@
       "resolution": "PATH-once",
       "version_argv": [
         "--version"
-      ],
-      "expected_version": "chrono-judge-cost 0.1.8"
+      ]
     },
     {
       "id": "chrono-judge-workflow",
@@ -2199,8 +2052,7 @@
       "resolution": "PATH-once",
       "version_argv": [
         "--version"
-      ],
-      "expected_version": "chrono-judge-workflow 0.1.19"
+      ]
     },
     {
       "id": "chrono-inputs",
@@ -2208,8 +2060,7 @@
       "resolution": "PATH-once",
       "version_argv": [
         "--version"
-      ],
-      "expected_version": "chrono-inputs 0.1.17"
+      ]
     },
     {
       "id": "python3",
@@ -2218,8 +2069,7 @@
       "version_argv": [
         "-c",
         "import sys\nif sys.version_info < (3, 11):\n    sys.exit(f'Python >=3.11 required, found {sys.version.split()[0]} at {sys.executable}')\nprint('Python >=3.11')"
-      ],
-      "expected_version": "Python >=3.11"
+      ]
     },
     {
       "id": "node",
@@ -2228,8 +2078,7 @@
       "version_argv": [
         "-e",
         "const [major, minor] = process.versions.node.split('.').map(Number);\nif (major < 22 || (major === 22 && minor < 12)) {\n  console.error('Node.js >=22.12 required, found ' + process.version + ' at ' + process.execPath);\n  process.exit(1);\n}\nconsole.log('Node.js >=22.12');"
-      ],
-      "expected_version": "Node.js >=22.12"
+      ]
     },
     {
       "id": "book-check",
@@ -2237,8 +2086,7 @@
       "resolution": "PATH-once",
       "version_argv": [
         "--version"
-      ],
-      "expected_version": "tbook harness-check 1"
+      ]
     },
     {
       "id": "mise",
@@ -2246,8 +2094,7 @@
       "resolution": "PATH-once",
       "version_argv": [
         "--version"
-      ],
-      "expected_version": "2026.11.12 macos-arm64 (2026-11-21)"
+      ]
     }
   ],
   "semantic_fields": [],
