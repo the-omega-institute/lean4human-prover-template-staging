@@ -27,6 +27,8 @@ mise exec -- chrono-worktree start --host-root . --config .chrono-harness/worktr
   --kind feature --name proof-check --path "$PWD/../proof-check"
 ```
 
+For policy changes that require integration evidence, use `--kind integration` and a distinct name and path. Worktree records the role at creation. A feature branch uses `delivery` and an integration branch uses `integration`. Keep existing work if an older checkout recorded a mismatched role. Start a new worktree from the corrected default branch and reapply the change there without editing the original receipt.
+
 Run setup in the new worktree and commit the intended change before running `mise exec -- .chrono-harness/bin/chrono-harness check`. Keep the recorded origin with that worktree. A successful installation alone provides no verdict on a change.
 
 The Linux and macOS configurations register tools, runtimes and unresolved inputs for each operation. On macOS, the proof operations use clang, ld and the SDK from the selected Xcode installation. Maintainers can use `DEVELOPER_DIR` to select a different installation of the same toolchain. The platform configuration registers the SDK name, members and links. The runtime snapshot records the paths actually resolved.
