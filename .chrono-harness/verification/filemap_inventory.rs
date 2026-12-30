@@ -187,6 +187,7 @@ fn main() {
         ("tools/ci/testing.py", include_bytes!("../../tools/ci/testing.py").as_slice()),
         ("tools/tests/test_harness.py", include_bytes!("../../tools/tests/test_harness.py").as_slice()),
         ("tools/tests/test_verification.py", include_bytes!("../../tools/tests/test_verification.py").as_slice()),
+        ("tools/tests/test_ci_viz_slow.py", include_bytes!("../../tools/tests/test_ci_viz_slow.py").as_slice()),
     ] {
         assert_eq!(std::fs::read(path).expect(path).as_slice(), compiled, "{path} changed since compilation");
     }
