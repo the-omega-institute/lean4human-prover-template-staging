@@ -35,8 +35,6 @@ on:
       slow_frames:
         type: boolean
         default: false
-  schedule:
-    - cron: '29 3 * * 3'
 
 permissions:
   contents: read

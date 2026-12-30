@@ -48,8 +48,6 @@ on:
     tags:
       - '*-v*'
       - 'v*'
-  schedule:
-    - cron: '17 3 * * *' # 03:17 UTC daily
   workflow_dispatch:
 
 permissions:
