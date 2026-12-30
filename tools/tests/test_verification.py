@@ -26,7 +26,7 @@ from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest import mock
 
-from tbook import check, config, lean, model, paths, pin
+from tbook import check, config, lean, model, paths, pin, template
 from test_core import (COMMIT, EN_SUMMARY, GID_3V, GID_DEF, GID_INT, MOD_3V, OLD_COMMIT, SITE, TRU,
                        ZH_SUMMARY, CoreRepo, FakeLedger, lock_decls, make_lock, media_stub, messages, name_key,
                        states, write)
@@ -1056,20 +1056,24 @@ class PullRequestCacheTests(unittest.TestCase):
 
     def test_workflows_cache_only_on_trusted_refs(self):
         trusted = [dict(event="push", ref="refs/heads/main"), dict(event="workflow_dispatch", ref="refs/heads/main"),
-                   dict(event="push", ref="refs/tags/v1.2.0"), dict(event="push", ref="refs/tags/demo-v1.0.0"),
-                   dict(event="schedule", ref="refs/heads/main", default_branch=None)]
+                   dict(event="push", ref="refs/tags/v1.2.0"), dict(event="push", ref="refs/tags/demo-v1.0.0")]
         untrusted = [dict(event="pull_request", ref="refs/pull/7/merge"),
                      dict(event="pull_request_target", ref="refs/heads/main"),
                      dict(event="push", ref="refs/heads/feature"),
                      dict(event="workflow_dispatch", ref="refs/heads/feature")]
-        runs = {"ci.yml": trusted[:4],
-                "pages.yml": [trusted[0], trusted[1], dict(event="schedule", ref="refs/heads/main")],
+        runs = {"ci.yml": trusted,
+                "pages.yml": trusted[:2],
                 "release.yml": trusted[2:4],
-                "trureturing-bump.yml": [trusted[1], trusted[4]]}
+                "trureturing-bump.yml": [trusted[1]]}
+        scheduled = {"pages.yml": dict(event="schedule", ref="refs/heads/main"),
+                     "trureturing-bump.yml": dict(event="schedule", ref="refs/heads/main", default_branch=None)}
+        publisher = template._origin_repo(paths.ROOT).lower() == template.DEFAULT_REPO
         for name, ok in runs.items():
             text = (self.WORKFLOWS / name).read_text(encoding="utf-8")
             on = re.search(r"^on:\n((?:  .*\n|\n)*)", text, re.M).group(1)
             events = set(re.findall(r"^  ([a-z_]+):", on, re.M))
+            if name in scheduled and (publisher or "schedule" in events):
+                ok = [*ok, scheduled[name]]
             if "workflow_call" in events:  # runs with its caller's event, whatever that is
                 events |= {ctx["event"] for ctx in untrusted}
             conditions = trureturing_cache_steps(self.WORKFLOWS / name)

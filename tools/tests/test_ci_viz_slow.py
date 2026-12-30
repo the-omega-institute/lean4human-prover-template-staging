@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import unittest
 
+from tbook import paths, template
 from test_ci_performance import planner
 
 CI = Path(__file__).resolve().parents[2] / ".github/workflows/ci.yml"
@@ -21,11 +22,15 @@ class VizSlow(unittest.TestCase):
 
     def test_weekly_and_manual_entries_use_the_same_plan_before_setup(self):
         text = CI.read_text()
-        crons = re.findall(r"^\s+- cron:\s*'([^']+)'", text, re.M)
-        self.assertEqual(crons, ['29 3 * * 3'])
+        events = text.split("\non:\n", 1)[1].split("\npermissions:", 1)[0]
+        scheduled = re.search(r"^  schedule:", events, re.M)
+        publisher = template._origin_repo(paths.ROOT).lower() == template.DEFAULT_REPO
+        self.assertIn("  workflow_dispatch:\n", events)
         self.assertIn("slow_frames:", text)
         group = re.search(r"(?ms)^  group: (.*?)^  cancel-in-progress:", text).group(1)
-        self.assertIn("github.event_name == 'schedule' && '-schedule'", group)
+        if publisher or scheduled:
+            self.assertEqual(re.findall(r"^\s+- cron:\s*'([^']+)'", events, re.M), ["29 3 * * 3"])
+            self.assertIn("github.event_name == 'schedule' && '-schedule'", group)
         self.assertIn("github.event_name == 'push' && format('-{0}', github.sha)", group)
         self.assertIn("matrix: ${{ fromJSON(needs.plan.outputs.slow_matrix) }}", text)
         self.assertIn("matrix: ${{ fromJSON(needs.plan.outputs.viz_matrix) }}", text)
