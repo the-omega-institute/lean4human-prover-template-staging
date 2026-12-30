@@ -1,8 +1,6 @@
 name: Stable upstream dependencies
 
 on:
-  schedule:
-    - cron: '14 4 * * *'
   workflow_dispatch:
 
 permissions:

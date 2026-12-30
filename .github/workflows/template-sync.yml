@@ -21,8 +21,6 @@
 name: Template sync
 
 on:
-  schedule:
-    - cron: '23 5 * * 1' # Mondays 05:23 UTC
   workflow_dispatch:
     inputs:
       to:

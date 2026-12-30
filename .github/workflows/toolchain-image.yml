@@ -30,8 +30,6 @@ on:
       - tools/install-tectonic.sh
       - .dockerignore
   workflow_dispatch:
-  schedule:
-    - cron: '17 3 * * 2'
 
 permissions:
   contents: read

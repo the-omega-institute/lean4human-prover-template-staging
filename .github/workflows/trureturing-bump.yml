@@ -15,8 +15,6 @@
 name: trureturing bump
 
 on:
-  schedule:
-    - cron: '41 6 * * 2' # Tuesdays 06:41 UTC
   workflow_dispatch:
     inputs:
       ref:
