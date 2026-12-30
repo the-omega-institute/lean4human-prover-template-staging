@@ -5,7 +5,8 @@ image=$(docker build --quiet - <<'DOCKERFILE'
 FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
 RUN apt-get update -o APT::Update::Error-Mode=any && \
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-      texlive-latex-extra lmodern qpdf && rm -rf /var/lib/apt/lists/*
+      texlive-latex-extra lmodern qpdf latex-cjk-chinese \
+      latex-cjk-chinese-arphic-gbsn00lp && rm -rf /var/lib/apt/lists/*
 DOCKERFILE
 )
 docker run --rm -i --network=none --read-only --user=65534:65534 \
@@ -18,9 +19,15 @@ docker run --rm -i --network=none --read-only --user=65534:65534 \
     cat > note.tex
     export HOME=/work TMPDIR=/work openin_any=p openout_any=p
     export SOURCE_DATE_EPOCH=946684800 FORCE_SOURCE_DATE=1
+    # Keep pdfTeX Unicode maps for all fonts. CJKutf8 would add a second
+    # /ToUnicode entry to each Chinese font, which qpdf rejects.
+    setup="\\RequirePackage{CJKutf8}\\makeatletter\\let\\CJK@addcmap\\@gobble\\makeatother"
+    # Keep spaces in mixed names and fail instead of dropping missing glyphs.
+    setup="$setup\\tracinglostchars=3 \\AtBeginDocument{\\begin{CJK}{UTF8}{gbsn}}\\AtEndDocument{\\end{CJK}}"
     for pass in 1 2; do
         pdflatex -no-shell-escape -no-parse-first-line -no-mktex=tex -no-mktex=tfm \
-            -no-mktex=pk -halt-on-error -interaction=batchmode note.tex </dev/null >engine.log 2>&1 ||
+            -no-mktex=pk -halt-on-error -interaction=batchmode -jobname=note \
+            "$setup\\input{note.tex}" </dev/null >engine.log 2>&1 ||
             { echo "pdflatex failed on pass $pass" >&2; exit 1; }
         if grep -Eq "runsystem\\(.*disabled|open(in|out)_any" note.log engine.log; then
             echo "Disallowed TeX operation" >&2
