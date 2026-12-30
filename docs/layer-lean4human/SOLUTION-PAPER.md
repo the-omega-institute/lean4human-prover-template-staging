@@ -23,6 +23,13 @@ one CPU, 32 processes, 30 CPU seconds per process, a 60-second timeout and
 a 16 MiB file limit. Shell escape is disabled. Treat downloaded PDFs as
 contributor content even after structural checks.
 
+Use the approved spelling in the visible author list and PDF metadata. The
+compiler loads CJKutf8 with the Arphic GB Song font for Simplified Chinese.
+Keep the ordinary UTF-8 note and inspect the rendered name, spaces and order
+alongside the decoded PDF author field. A missing glyph stops compilation.
+If the name cannot be rendered, retain the draft and report the gap. Never
+shorten a name or replace it with a transliteration without author approval.
+
 The staging App merges into protected `main`. A push changing the note runs
 [Release solution paper](../../.github/workflows/layer-lean4human-solution-paper.yml).
 The read-only job takes the merged Git blob and transfers only the PDF. The
