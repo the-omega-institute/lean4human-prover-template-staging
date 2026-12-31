@@ -521,23 +521,92 @@ class FilemapTests(unittest.TestCase):
 
 
 class AcceptanceTests(unittest.TestCase):
+    def test_acceptance_binding_uses_the_origin_host_and_canonical_repository(self):
+        metadata = b'{"full_name":"owner/books","default_branch":"trunk"}'
+        for origin in ("https://GitHub.COM/Owner/Books.git", "git@github.com:Owner/Books.git",
+                       "ssh://git@ssh.github.com:443/Owner/Books.git/"):
+            with (self.subTest(origin=origin),
+                  patch.object(accept.Path, "read_text", return_value='{"required_checks":["Check"]}'),
+                  patch.object(accept.subprocess, "check_output", side_effect=[origin + "\n", metadata]) as command):
+                self.assertEqual(accept.acceptance_binding(), ("owner/books", "trunk", ["Check"]))
+                self.assertEqual(command.call_args_list, [
+                    call(["git", "remote", "get-url", "origin"], text=True),
+                    call(["gh", "api", "repos/Owner/Books"]),
+                ])
+
+        with (patch.object(accept.Path, "read_text", return_value='{"required_checks":["Check"]}'),
+              patch.object(accept.subprocess, "check_output",
+                           side_effect=["https://example.org/github.com/Owner/Books.git"])):
+            with self.assertRaisesRegex(ValueError, "origin remote"):
+                accept.acceptance_binding()
+
+        with (patch.object(accept.Path, "read_text", return_value='{"required_checks":["Check"]}'),
+              patch.object(accept.subprocess, "check_output",
+                           side_effect=["https://github.com/owner/old.git", metadata])):
+            with self.assertRaisesRegex(ValueError, "no longer matches the origin remote"):
+                accept.acceptance_binding()
+
+    def test_acceptance_rejects_malformed_and_ambiguous_check_names(self):
+        for policy in (
+            {"required_checks": "Check"},
+            {"required_checks": ["Check\n"]},
+            {"required_checks": ["Check"], "additional_required_checks_by_repository": {"owner/books": [" "]}},
+            {"required_checks": ["Check"], "additional_required_checks_by_repository": {
+                "owner/books": ["check"], "Owner/Books": ["other"]}},
+        ):
+            with (self.subTest(policy=policy),
+                  patch.object(accept.Path, "read_text", return_value=json.dumps(policy)),
+                  patch.object(accept.subprocess, "check_output", side_effect=[
+                      "https://github.com/owner/books", b'{"full_name":"owner/books","default_branch":"trunk"}']),
+                  self.assertRaisesRegex(ValueError, "invalid .*checks")):
+                accept.acceptance_binding()
+
     def test_pr_acceptance_checks_deployment_and_registered_native_jobs(self):
-        repo, sha = "owner/books", "a" * 40
-        pr = {"merged": True, "base": {"ref": "main", "repo": {"full_name": repo}},
-              "merge_commit_sha": sha, "html_url": "pr", "head": {"sha": "b" * 40}}
-        for checks in (["Check"], ["Check", "check"]):
-            host = json.dumps({"repository": repo, "base": "main", "required_checks": checks})
-            with (self.subTest(checks=checks), patch.object(accept.Path, "read_text", return_value=host),
+        prover = "the-omega-institute/lean4human-prover-template"
+        sha = "a" * 40
+        for repo, branch, common, supplemental, native in (
+            ("owner/books", "trunk", ["Check"], {}, False),
+            ("owner/books", "trunk", ["Check", "check"], {}, True),
+            ("owner/books", "trunk", ["Check"], {"OWNER/BOOKS": ["check"]}, True),
+            ("owner/books", "trunk", ["Check"], {"owner/other": ["check"]}, False),
+            (prover, "main", ["Check", "check"], {}, True),
+        ):
+            policy = json.dumps({"required_checks": common, "additional_required_checks_by_repository": supplemental})
+            metadata = json.dumps({"full_name": repo, "default_branch": branch}).encode()
+            pr = json.dumps({"merged": True, "base": {"ref": branch, "repo": {"full_name": repo}},
+                             "merge_commit_sha": sha, "html_url": "pr", "head": {"sha": "b" * 40}}).encode()
+            origin = f"git@github.com:{repo}.git\n"
+            def read_policy(path, *, encoding=None):
+                self.assertEqual(path, Path(".chrono-harness/pr-policy.json"))
+                return policy
+
+            with (self.subTest(repo=repo, common=common, supplemental=supplemental),
+                  patch.object(accept.Path, "read_text", autospec=True, side_effect=read_policy),
                   patch.object(accept.sys, "argv", ["harness-accept", "--pr", "7"]),
-                  patch.object(accept, "gh_json", return_value=pr), patch("builtins.print"),
+                  patch.object(accept.subprocess, "check_output",
+                               side_effect=[origin, metadata, pr, origin, metadata]) as command,
+                  patch("builtins.print") as output,
                   patch.object(accept, "verify_run", return_value="success") as verify):
                 accept.main()
-                jobs = [entry.args[4] for entry in verify.call_args_list]
-                self.assertEqual(jobs, (["check"] if "check" in checks else []) + ["Deploy"])
+                expected = []
+                if native:
+                    expected.append(call(repo, branch, sha, "file-checks.yml", "check",
+                                         "Require native result and assigned shard jobs"))
+                if repo == prover:
+                    expected.append(call(repo, branch, sha, "file-checks.yml", "Select standalone book tests",
+                                         "Verify the prover publisher installation"))
+                expected.append(call(repo, branch, sha, "pages.yml", "Deploy", "Deploy to GitHub Pages"))
+                self.assertEqual(verify.call_args_list, expected)
+                receipt = json.loads(output.call_args.args[0])
+                self.assertEqual("setup" in receipt, repo == prover)
+                self.assertEqual("file_checks" in receipt, native)
                 verify.reset_mock()
                 with patch.object(accept.sys, "argv", ["harness-accept", "--landed", sha]):
                     accept.main()
-                verify.assert_called_once_with(repo, "main", sha, "file-checks.yml", "check",
+                binding = [call(["git", "remote", "get-url", "origin"], text=True), call(["gh", "api", f"repos/{repo}"])]
+                self.assertEqual(command.call_args_list,
+                                 [*binding, call(["gh", "api", f"repos/{repo}/pulls/7"]), *binding])
+                verify.assert_called_once_with(repo, branch, sha, "file-checks.yml", "check",
                                                "Require native result and assigned shard jobs")
 
     def test_wrong_installed_version_stops_before_release_lookup(self):

@@ -83,7 +83,7 @@ jobs:
         shell: bash
         run: rm -rf "$RUNNER_TEMP/mathesis-engineering-mise" "$RUNNER_TEMP/mathesis-engineering-evidence"
   check:
-    name: ${{ github.event.pull_request.draft && 'Deferred ' || '' }}check  # tbook: implicit job name
+    name: Mathesis paper consistency
     if: ${{ !(true && github.event.pull_request.draft) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10

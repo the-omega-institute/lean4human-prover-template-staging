@@ -11,7 +11,7 @@ import re
 import subprocess
 import sys
 import tomllib
-from urllib.parse import quote, urlencode
+from urllib.parse import quote, urlencode, urlsplit
 
 TOOLS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOLS))
@@ -23,10 +23,50 @@ from tbook.model import FORMAL
 FROZEN_LOCK = "trureturing.lock.json"
 NAMED_ENTITY = re.compile(r"&([A-Za-z][A-Za-z0-9]*;)")
 INLINE_HEADING_SYNTAX = re.compile(r"[\\`*_~\[\]<>^{}$]|&#")
+GITHUB_REPOSITORY = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*/(?:\.github|[A-Za-z0-9][A-Za-z0-9_.-]*)")
 
 
 def gh_json(endpoint):
     return json.loads(subprocess.check_output(["gh", "api", endpoint]))
+
+
+def valid_check_names(names):
+    return isinstance(names, list) and all(
+        isinstance(name, str) and name.strip() and
+        not any(ord(char) < 32 or 127 <= ord(char) < 160 for char in name)
+        for name in names
+    )
+
+
+def acceptance_binding():
+    policy_path = Path(".chrono-harness/pr-policy.json")
+    policy = json.loads(policy_path.read_text(encoding="utf-8"))
+    origin = subprocess.check_output(["git", "remote", "get-url", "origin"], text=True).strip()
+    if "://" not in origin:
+        authority, separator, path = origin.partition(":")
+        origin = f"ssh://{authority}/{path}" if separator else ""
+    url = urlsplit(origin)
+    repo = url.path.rstrip("/").removesuffix(".git").lstrip("/")
+    if (url.scheme not in {"http", "https", "git", "ssh"} or
+            (url.hostname != "github.com" and (url.scheme, url.hostname) != ("ssh", "ssh.github.com")) or
+            url.query or url.fragment or not GITHUB_REPOSITORY.fullmatch(repo)):
+        raise ValueError("cannot resolve the GitHub repository from the origin remote")
+    repository = gh_json(f"repos/{repo}")
+    if repository["full_name"].lower() != repo.lower():
+        raise ValueError("GitHub repository no longer matches the origin remote")
+    repo, branch = repository["full_name"], repository["default_branch"]
+    checks = policy["required_checks"]
+    scoped = policy.get("additional_required_checks_by_repository", {})
+    if not valid_check_names(checks) or not isinstance(scoped, dict):
+        raise ValueError(f"{policy_path}: invalid required checks")
+    names = set()
+    for name, additional in scoped.items():
+        if not GITHUB_REPOSITORY.fullmatch(name) or name.lower() in names or not valid_check_names(additional):
+            raise ValueError(f"{policy_path}: invalid checks for {name}")
+        names.add(name.lower())
+        if name.lower() == repo.lower():
+            checks = checks + additional
+    return repo, branch, checks
 
 
 def judge(operation, evidence):
@@ -404,8 +444,7 @@ def main():
     parser.add_argument("--release", help="also verify the release installed at the merged PR")
     parser.add_argument("--pages-sha", help="a deployed mainline descendant covering a queued Pages run")
     args = parser.parse_args()
-    host = json.loads(Path(".chrono-harness/pr.json").read_text())
-    repo, branch = host["repository"], host["base"]
+    repo, branch, checks = acceptance_binding()
     if args.landed:
         if args.release or args.pages_sha:
             parser.error("--release and --pages-sha require --pr")
@@ -416,7 +455,7 @@ def main():
         raise ValueError(f"PR #{args.pr} has not landed on {repo}/{branch}")
     sha = pr["merge_commit_sha"]
     result = {"pr": pr["html_url"], "head": pr["head"]["sha"], "landed": sha}
-    if "check" in host["required_checks"]:
+    if "check" in checks:
         result["file_checks"] = verify_run(repo, branch, sha, "file-checks.yml", "check", "Require native result and assigned shard jobs")
     if repo == "the-omega-institute/lean4human-prover-template":
         result["setup"] = verify_run(repo, branch, sha, "file-checks.yml",

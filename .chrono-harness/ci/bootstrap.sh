@@ -11,10 +11,10 @@ if ! command -v mise >/dev/null 2>&1; then
         download=$(mktemp "$manager_dir/.mise.XXXXXXXX")
         trap 'rm -f "$download"' 0
         curl --fail --silent --show-error --location \
-            https://github.com/jdx/mise/releases/download/v2026.11.12/mise-v2026.11.12-linux-x64 \
+            https://github.com/jdx/mise/releases/download/v2026.12.13/mise-v2026.12.13-linux-x64 \
             --output "$download"
         printf '%s  %s\n' \
-            9c12c24f5eac6b6357e5265e2629166cc3005459037f5d747680a99e375ff2ab "$download" | sha256sum -c -
+            5f60bd854e7d8c8d48554dd4e15e10d62225755413b1e8fd3a08eebff482acdf "$download" | sha256sum -c -
         chmod 700 "$download"
         mv -f "$download" "$manager_dir/mise"
     )
