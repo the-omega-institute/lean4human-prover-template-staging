@@ -1549,6 +1549,12 @@
       "tracked": false
     },
     {
+      "path": "lean/.proof-work/",
+      "owner": "verification",
+      "kind": "editor-workspace",
+      "tracked": false
+    },
+    {
       "path": ".cache/",
       "owner": "publication",
       "kind": "build-output",
