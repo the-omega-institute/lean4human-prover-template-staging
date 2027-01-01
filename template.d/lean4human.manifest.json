@@ -3,6 +3,10 @@
   "template": "lean4human",
   "version": "1.0.0",
   "files": {
+    ".chrono-harness/cleanup.json": {
+      "sha256": "67a476567b9e7cf54abe568f527714305c09f7e9e980a9df7267d7dc8cd5379e",
+      "mode": "100644"
+    },
     ".github/problem-input.cjs": {
       "sha256": "339f15451c3ef256a33ce1332c067b6dd4b5eeaff65d2865dd6d219c85c41bc6",
       "mode": "100644"
