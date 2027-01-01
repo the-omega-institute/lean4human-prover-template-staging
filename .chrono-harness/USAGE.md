@@ -20,12 +20,59 @@ The root setup installs the stable Chrono tools. Linux x86_64 and macOS arm64 us
 
 If a topic still uses schema 4, its maintainer must migrate the platform configurations, both judge registries, workflow migrations, tool recipes and CI registration together before using the current stable tools. Preserve the topic's origin, both repository bindings, target registry, proofs and publication history. Setup alone does not migrate a topic. Review the [migration record](https://github.com/the-omega-institute/lean4human-prover-template/issues/166) for the tested revisions.
 
-After setup, start a worktree from the migrated default branch. Choose an unused name and destination.
+### Managed proof worktrees
+
+Use a trusted primary checkout on the topic's protected `main`. For a fork,
+follow [Prepare and submit](../lean/PROOF_SUBMISSION.md#prepare-and-submit)
+to bind setup to the topic. On older topics, the maintainer must first land
+the compatible host configuration, [cleanup policy](cleanup.json), worker
+pin and file registrations through a template upgrade. Keep the target,
+proof, repository bindings and original receipts in place. A local copy of
+the policy cannot enroll an old topic.
+
+After setup, install the [Worktree user service](https://github.com/chrono-harness/chrono-harness-worktree/blob/v0.5.0/README.md#manage-the-host-service)
+once per primary clone. This registers a launchd or systemd user timer only
+for this clone. The worker uses the committed Worktree recipe.
 
 ```sh
-mise exec -- chrono-worktree start --host-root . --config .chrono-harness/worktree.json \
-  --kind feature --name proof-check --path "$PWD/../proof-check"
+mise exec -- chrono-worktree host-maintenance-install --host-root . \
+  --label-prefix chrono.worktree --worker-pin .config/mise/conf.d/chrono-harness.toml
 ```
+
+Keep the install receipt. Require `status=installed`, `operation=maintain`,
+`interval_seconds=7200` and the platform's matching `loaded_sha256` from
+the [pin](../.config/mise/conf.d/chrono-harness.toml). Use the receipt's
+`target` to check the loaded service with `launchctl print TARGET` on macOS
+or `systemctl --user is-active TARGET.timer` on Linux. The allocation queue's
+`host-maintenance-status` does not report this timer.
+
+Choose an unused name and physical destination under the primary's parent.
+
+```sh
+work="$(dirname "$(pwd -P)")/proof-check"
+mise exec -- chrono-worktree start --host-root . --config .chrono-harness/worktree.json \
+  --kind feature --name proof-check --path "$work"
+mise exec -- chrono-worktree require-common-dir --anchor . --path "$work"
+mise exec -- chrono-worktree status --host-root . --path "$work"
+```
+
+Stop on any error. Keep the original plan and path for [enrollment recovery](https://github.com/chrono-harness/chrono-harness-worktree/blob/v0.5.0/README.md#resume-a-failed-enrollment).
+Read the status receipt's `worktree_status.worktrees` row for that exact
+path. Require `work_state` and `cleanup_state` both `active`, `physical_present`,
+`git_registered` and `git_observation.enrollment_match` all true, and
+`error` null. Compare its branch and HEAD to the start receipt and the topic.
+The timer cannot expire an active checkout by age. Native operations use
+leases. Keep your editor's checkout active until every reader, editor and
+background process has stopped.
+
+After the commit is preserved and all users have finished, run
+`mise exec -- chrono-worktree finish --path "$work"` from the primary. Save
+the terminal receipt. The timer checks the handoff, identity, leases and
+ancestry on `main` before removal. Branches remain. Preserve and investigate
+any retained work, including unmerged commits and undeclared outputs. Use
+`mise exec -- chrono-worktree maintain --host-root .` for a single maintenance
+round and read its report to confirm actual removal. To retire this clone's
+timer after all handoffs, run `mise exec -- chrono-worktree host-maintenance-uninstall --host-root . --label-prefix chrono.worktree`.
 
 For policy changes that require integration evidence, use `--kind integration` and a distinct name and path. Worktree records the role at creation. A feature branch uses `delivery` and an integration branch uses `integration`. Keep existing work if an older checkout recorded a mismatched role. Start a new worktree from the corrected default branch and reapply the change there without editing the original receipt.
 
