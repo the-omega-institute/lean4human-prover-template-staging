@@ -22,6 +22,7 @@
   "timeout_seconds": 120,
   "output_limit_bytes": 1048576,
   "report_directory": ".chrono-harness/state/worktrees/",
+  "automatic_cleanup": ".chrono-harness/cleanup.json",
   "check_inputs": {
     "inputs_program": "chrono-inputs",
     "origin_path": ".chrono-harness/state/origins/current.json",

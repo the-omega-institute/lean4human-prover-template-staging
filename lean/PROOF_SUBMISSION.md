@@ -10,17 +10,39 @@ global task pool and contribution leaderboard.
 
 ## Prepare and submit
 
-Fork the paper repository if needed, clone your fork, and branch from the current
-protected default branch. Replace the capitalized values below with the actual
-repository, branch and target ID. Run Git commands from the repository root.
+Sync your fork to the paper repository's current protected `main`. Clone
+your fork as the push remote and use the paper repository as `origin` for
+the registered worktree and setup. Replace capitalized values with the real
+URLs and target ID. Stop if a command fails or the two commits differ.
 
 ```sh
-git clone YOUR_FORK_URL paper-proof
+git clone --origin fork --branch main YOUR_FORK_URL paper-proof
 cd paper-proof
-git remote add upstream PAPER_REPOSITORY_URL
-git fetch upstream
-git switch -c feat/lean-proof upstream/DEFAULT_BRANCH
+git remote add origin PAPER_REPOSITORY_URL
+git fetch origin main
+git remote set-head origin main
+test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+mise trust
+mise run harness-setup
+test -z "$(git status --short)"
 ```
+
+Keep the primary checkout clean. From there, follow
+[Managed proof worktrees](../.chrono-harness/USAGE.md#managed-proof-worktrees)
+to install the clone's timer and start a fresh `feature/proof-check` tree.
+Keep the install and start receipts. Before editing, verify the timer is
+loaded and the exact path is active with `git_observation.enrollment_match`
+true. A missing policy needs a topic maintenance upgrade. Keep the original
+checkout and stop if enrollment or protection cannot be verified.
+
+```sh
+cd "$work"
+test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+```
+
+Use this task tree for all proof commands. Keep the checkout active through
+the PR and any corrections. After everyone has finished, return to the
+primary checkout for the documented `finish` handoff.
 
 With the paper's pinned native CLI already available, run:
 
@@ -85,10 +107,11 @@ git add lean/proofs/TARGET_ID/Solution.lean
 git diff --cached --stat
 git diff --cached
 git commit -m "feat(proof): prove TARGET_ID"
-git push -u origin HEAD
+git push fork HEAD:refs/heads/feat/lean-proof
 ```
 
-Open **Paper target contribution** in your fork’s Actions tab. Choose the run
+Use the same push command for corrections. Open **Paper target contribution**
+in your fork’s Actions tab. Choose the run
 for the branch and commit you pushed and open its **Fork proof precheck** job. If you enabled Actions after the push, select
 **Run workflow** and choose that branch. Read the failed Lean step to fix a
 rejected solution, then push the correction. The container limits each
@@ -267,7 +290,13 @@ Each submission still needs its own target check and original proof receipt.
 
 题仓默认使用 Mathlib。在本题 `Solution.lean` 的第一行写 `-- trureturing-ref: dev`，即可为这份证明启用官方 trureturing 的 `dev` 分支。也可以将 `dev` 替换为官方分支、标签或完整提交 SHA。把要用的模块导入本题解答或辅助文件。Fork 预检解析上游提交，题仓正式验证使用同一提交。要复验旧证明，可填入原始证明计划中的完整 SHA。上面的欧几里得引理示例只需导入 `D5.S3.Arith.EuclidLemma`，其中用到的素数定义来自 OmegaMath。[完整解答](#use-a-theorem-from-trureturing)
 
-中文：选择一个已就绪的目标，阅读完整命题、用途和原始来源。可使用自己的
+中文：从与题仓受保护的 `main` 同步的 Fork 开始，按上方命令把题仓设为
+`origin`，把 Fork 设为 `fork`。在干净主检出按[工作树指南](../.chrono-harness/USAGE.md#managed-proof-worktrees)
+安装本仓维护服务并新建工作树。核对定时器已加载，工作树路径、提交和登记相符，
+状态为 `active` 后再进入工作树。保留原件，旧题仓缺少配置时先由维护者升级。
+所有编辑器和任务都结束且成果已保全后，回主检出执行 `finish` 交接。
+
+选择一个已就绪的目标，阅读完整命题、用途和原始来源。可使用自己的
 编辑器或 AI，修改该目标的 Solution.lean 和 Modules 辅助证明文件，向题仓提交普通 PR。
 预发布题仓的首解 PR 还可附一份自足的 UTF-8 文件 `paper/note.tex`，最大 256 KiB。
 首解合入后补稿，从当前 `main` 另开只改该文件的 PR，引用原解答和回执，保留署名和许可。无需先去上游认领；浏览器编辑器只是可选工具。
