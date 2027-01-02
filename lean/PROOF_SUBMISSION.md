@@ -29,11 +29,11 @@ test -z "$(git status --short)"
 
 Keep the primary checkout clean. From there, follow
 [Managed proof worktrees](../.chrono-harness/USAGE.md#managed-proof-worktrees)
-to install the clone's timer and start a fresh `feature/proof-check` tree.
-Keep the install and start receipts. Before editing, verify the timer is
-loaded and the exact path is active with `git_observation.enrollment_match`
-true. A missing policy needs a topic maintenance upgrade. Keep the original
-checkout and stop if enrollment or protection cannot be verified.
+to start a fresh `feature/proof-check` tree with scheduled maintenance off.
+Keep the start receipt. Before editing, verify that the exact path is
+active with `git_observation.enrollment_match` true. If the policy is missing,
+ask the topic maintainer to upgrade it. Keep the original checkout and stop
+if enrollment or protection cannot be verified.
 
 ```sh
 cd "$work"
@@ -42,7 +42,7 @@ test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
 
 Use this task tree for all proof commands. Keep the checkout active through
 the PR and any corrections. After everyone has finished, return to the
-primary checkout for the documented `finish` handoff.
+primary checkout for the documented `finish` handoff and one `maintain` run.
 
 With the paper's pinned native CLI already available, run:
 
@@ -292,9 +292,10 @@ Each submission still needs its own target check and original proof receipt.
 
 中文：从与题仓受保护的 `main` 同步的 Fork 开始，按上方命令把题仓设为
 `origin`，把 Fork 设为 `fork`。在干净主检出按[工作树指南](../.chrono-harness/USAGE.md#managed-proof-worktrees)
-安装本仓维护服务并新建工作树。核对定时器已加载，工作树路径、提交和登记相符，
-状态为 `active` 后再进入工作树。保留原件，旧题仓缺少配置时先由维护者升级。
-所有编辑器和任务都结束且成果已保全后，回主检出执行 `finish` 交接。
+新建工作树，保持定时维护关闭。若按旧指南装过定时器，请先按[停用步骤](../.chrono-harness/USAGE.md#disable-an-existing-timer)处理该克隆。
+保留创建回执，核对工作树路径、提交和登记相符，状态为 `active` 后再进入工作树。
+保留原件，旧题仓缺少配置时先由维护者升级。所有编辑器和任务都结束且成果已保全后，
+回主检出执行 `finish` 交接。交接成功后手动运行一次 `maintain`，核对清理报告。
 
 选择一个已就绪的目标，阅读完整命题、用途和原始来源。可使用自己的
 编辑器或 AI，修改该目标的 Solution.lean 和 Modules 辅助证明文件，向题仓提交普通 PR。
