@@ -80,13 +80,16 @@ Run the following command from that primary checkout.
 mise exec -- chrono-worktree host-maintenance-uninstall --host-root . --label-prefix chrono.worktree
 ```
 
-Require `status=uninstalled`. On macOS, `launchctl print TARGET` must report
-that the specific service cannot be found. On Linux, confirm that
+Require a successful uninstall with `status=uninstalled`. If the identity
+is uncertain or the uninstall fails, stop and keep the receipts.
+
+Use the saved value in place of `TARGET` below. These queries can exit
+nonzero when the timer is off. Check the actual message and stop if the
+service manager is unavailable. On macOS, `launchctl print TARGET` must
+report that the specific service cannot be found. On Linux, confirm that
 `systemctl --user is-active TARGET.timer` reports `inactive` and
 `systemctl --user is-enabled TARGET.timer` reports `disabled` or that the
-unit file is missing. Replace `TARGET` with the saved value. If the
-identity is uncertain, the command fails or the manager is unavailable,
-stop and keep the receipts. Leave other clones' services alone.
+unit file is missing. Leave other clones' services alone.
 
 ## Book development environment
 
