@@ -30,21 +30,10 @@ pin and file registrations through a template upgrade. Keep the target,
 proof, repository bindings and original receipts in place. A local copy of
 the policy cannot enroll an old topic.
 
-After setup, install the [Worktree user service](https://github.com/chrono-harness/chrono-harness-worktree/blob/v0.5.0/README.md#manage-the-host-service)
-once per primary clone. This registers a launchd or systemd user timer only
-for this clone. The worker uses the committed Worktree recipe.
-
-```sh
-mise exec -- chrono-worktree host-maintenance-install --host-root . \
-  --label-prefix chrono.worktree --worker-pin .config/mise/conf.d/chrono-harness.toml
-```
-
-Keep the install receipt. Require `status=installed`, `operation=maintain`,
-`interval_seconds=7200` and the platform's matching `loaded_sha256` from
-the [pin](../.config/mise/conf.d/chrono-harness.toml). Use the receipt's
-`target` to check the loaded service with `launchctl print TARGET` on macOS
-or `systemctl --user is-active TARGET.timer` on Linux. The allocation queue's
-`host-maintenance-status` does not report this timer.
+Keep scheduled maintenance off. After setup, go straight to `start` on a
+new clone. Worktree registers each checkout for cleanup without a background
+service. Updating the template leaves previously installed timers running.
+If you followed the old instructions, [disable this clone's timer](#disable-an-existing-timer).
 
 Choose an unused name and physical destination under the primary's parent.
 
@@ -61,24 +50,46 @@ Read the status receipt's `worktree_status.worktrees` row for that exact
 path. Require `work_state` and `cleanup_state` both `active`, `physical_present`,
 `git_registered` and `git_observation.enrollment_match` all true, and
 `error` null. Compare its branch and HEAD to the start receipt and the topic.
-The timer cannot expire an active checkout by age. Native operations use
+Active checkouts do not expire by age. Native operations use
 leases. Keep your editor's checkout active until every reader, editor and
 background process has stopped.
 
 After the commit is preserved and all users have finished, run
 `mise exec -- chrono-worktree finish --path "$work"` from the primary. Save
-the terminal receipt. The timer checks the handoff, identity, leases and
-ancestry on `main` before removal. Branches remain. Preserve and investigate
-any retained work, including unmerged commits and undeclared outputs. Use
-`mise exec -- chrono-worktree maintain --host-root .` for a single maintenance
-round and read its report to confirm actual removal. To retire this clone's
-timer after all handoffs, run `mise exec -- chrono-worktree host-maintenance-uninstall --host-root . --label-prefix chrono.worktree`.
+the terminal receipt. After a successful handoff, run
+`mise exec -- chrono-worktree maintain --host-root .` once from the primary.
+This checks all enrolled worktrees in the clone for handoff, identity,
+leases and ancestry on `main`. Read the report for the exact path to confirm
+removal. Branches remain. Preserve and investigate retained work, including
+unmerged commits and undeclared outputs.
 
 For policy changes that require integration evidence, use `--kind integration` and a distinct name and path. Worktree records the role at creation. A feature branch uses `delivery` and an integration branch uses `integration`. Keep existing work if an older checkout recorded a mismatched role. Start a new worktree from the corrected default branch and reapply the change there without editing the original receipt.
 
 Run setup in the new worktree and commit the intended change before running `mise exec -- .chrono-harness/bin/chrono-harness check`. Keep the recorded origin with that worktree. A successful installation alone provides no verdict on a change.
 
 The Linux and macOS configurations register tools, runtimes and unresolved inputs for each operation. On macOS, the proof operations use clang, ld and the SDK from the selected Xcode installation. Maintainers can use `DEVELOPER_DIR` to select a different installation of the same toolchain. The platform configuration registers the SDK name, members and links. The runtime snapshot records the paths actually resolved.
+
+#### Disable an existing timer
+
+Only use this step for a clone where you installed the old two-hour timer.
+After all handoffs, match the original install receipt to this primary clone
+and its `chrono.worktree` label prefix. Save the receipt's `target` as `TARGET`.
+Run the following command from that primary checkout.
+
+```sh
+mise exec -- chrono-worktree host-maintenance-uninstall --host-root . --label-prefix chrono.worktree
+```
+
+Require a successful uninstall with `status=uninstalled`. If the identity
+is uncertain or the uninstall fails, stop and keep the receipts.
+
+Use the saved value in place of `TARGET` below. These queries can exit
+nonzero when the timer is off. Check the actual message and stop if the
+service manager is unavailable. On macOS, `launchctl print TARGET` must
+report that the specific service cannot be found. On Linux, confirm that
+`systemctl --user is-active TARGET.timer` reports `inactive` and
+`systemctl --user is-enabled TARGET.timer` reports `disabled` or that the
+unit file is missing. Leave other clones' services alone.
 
 ## Book development environment
 
